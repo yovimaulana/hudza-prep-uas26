@@ -1,0 +1,2729 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pure Mathematics 1 — Cambridge AS & A Level (Sue Pemberton)</title>
+
+  <!-- Tailwind CSS via CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Google Fonts: Inter & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+
+  <!-- KaTeX CSS & JS via CDN -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    body {
+      font-family: 'Inter', system-ui, sans-serif;
+    }
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #cbd5e1;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #94a3b8;
+    }
+    .canvas-wrapper {
+      position: relative;
+      width: 100%;
+      height: 360px;
+      touch-action: none;
+    }
+    @media (min-width: 768px) {
+      .canvas-wrapper {
+        height: 410px;
+      }
+    }
+    canvas.math-canvas {
+      width: 100%;
+      height: 100%;
+      display: block;
+      border-radius: 0.75rem;
+      background-color: #ffffff;
+    }
+    .katex-display {
+      margin: 0.65rem 0 !important;
+      overflow-x: auto;
+      overflow-y: hidden;
+      padding-bottom: 2px;
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-800 antialiased selection:bg-indigo-100 selection:text-indigo-900">
+
+  <!-- Mobile Top Header -->
+  <header class="lg:hidden sticky top-0 z-30 bg-white/95 backdrop-blur border-b border-slate-200 px-4 py-3 flex items-center justify-between shadow-sm">
+    <div class="flex items-center gap-3">
+      <button id="mobile-menu-btn" aria-label="Open navigation menu" class="p-2 rounded-lg text-slate-600 hover:bg-slate-100 hover:text-indigo-600 transition">
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+        </svg>
+      </button>
+      <div>
+        <h1 class="text-sm font-bold text-slate-900 leading-tight">Pure Mathematics 1</h1>
+        <p class="text-xs text-slate-500">Cambridge AS & A Level</p>
+      </div>
+    </div>
+    <button onclick="navigateTo('quiz')" class="text-xs font-semibold px-3 py-1.5 rounded-full bg-indigo-50 text-indigo-700 border border-indigo-200">
+      Score: <span id="mobile-score-badge">0/12</span>
+    </button>
+  </header>
+
+  <!-- Mobile Drawer Backdrop -->
+  <div id="sidebar-backdrop" class="fixed inset-0 bg-slate-900/40 backdrop-blur-xs z-40 hidden lg:hidden transition-opacity"></div>
+
+  <div class="flex min-h-screen">
+    <!-- Left Sidebar Navigation -->
+    <aside id="sidebar" class="fixed lg:sticky top-0 left-0 z-50 h-screen w-72 bg-white border-r border-slate-200 flex flex-col transform -translate-x-full lg:translate-x-0 transition-transform duration-200 ease-in-out shadow-xl lg:shadow-none">
+      <!-- App Brand Header -->
+      <div class="p-5 border-b border-slate-200 bg-gradient-to-br from-indigo-600 to-indigo-700 text-white">
+        <div class="flex items-start justify-between">
+          <div>
+            <span class="inline-block text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded bg-white/20 text-indigo-50 mb-2">Cambridge 9709</span>
+            <h1 class="text-lg font-extrabold tracking-tight leading-snug">Pure Mathematics 1</h1>
+            <p class="text-xs text-indigo-100 mt-0.5">AS & A Level (Sue Pemberton)</p>
+          </div>
+          <button id="close-sidebar-btn" aria-label="Close navigation menu" class="lg:hidden p-1.5 rounded-lg text-indigo-100 hover:bg-white/10">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Navigation List -->
+      <nav class="flex-1 overflow-y-auto p-4 space-y-6">
+        <!-- Chapter 2 -->
+        <div>
+          <div class="px-2.5 mb-2 flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-slate-400">
+            <span class="w-2 h-2 rounded-full bg-indigo-500"></span>
+            Chapter 2: Functions
+          </div>
+          <ul class="space-y-1" id="nav-ch2">
+            <li><button data-nav="2.1" class="nav-item w-full text-left px-3 py-2 rounded-lg text-sm font-medium transition flex items-center gap-2.5">2.1 Concept of a Function</button></li>
+            <li><button data-nav="2.2" class="nav-item w-full text-left px-3 py-2 rounded-lg text-sm font-medium transition flex items-center gap-2.5">2.2 Composite Functions</button></li>
+            <li><button data-nav="2.3" class="nav-item w-full text-left px-3 py-2 rounded-lg text-sm font-medium transition flex items-center gap-2.5">2.3 Inverse of a Function</button></li>
+            <li><button data-nav="2.4" class="nav-item w-full text-left px-3 py-2 rounded-lg text-sm font-medium transition flex items-center gap-2.5">2.4 Graph of f(x) & f⁻¹(x)</button></li>
+            <li><button data-nav="2.5" class="nav-item w-full text-left px-3 py-2 rounded-lg text-sm font-medium transition flex items-center gap-2.5">2.5 Transformations</button></li>
+          </ul>
+        </div>
+
+        <!-- Chapter 3 -->
+        <div>
+          <div class="px-2.5 mb-2 flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-slate-400">
+            <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+            Chapter 3: Coordinate Geometry
+          </div>
+          <ul class="space-y-1" id="nav-ch3">
+            <li><button data-nav="3.1" class="nav-item w-full text-left px-3 py-2 rounded-lg text-sm font-medium transition flex items-center gap-2.5">3.1 Length & Midpoint</button></li>
+            <li><button data-nav="3.2" class="nav-item w-full text-left px-3 py-2 rounded-lg text-sm font-medium transition flex items-center gap-2.5">3.2 Parallel & Perpendicular</button></li>
+            <li><button data-nav="3.3" class="nav-item w-full text-left px-3 py-2 rounded-lg text-sm font-medium transition flex items-center gap-2.5">3.3 Straight Line Equations</button></li>
+            <li><button data-nav="3.4" class="nav-item w-full text-left px-3 py-2 rounded-lg text-sm font-medium transition flex items-center gap-2.5">3.4 Equation of a Circle</button></li>
+            <li><button data-nav="3.5" class="nav-item w-full text-left px-3 py-2 rounded-lg text-sm font-medium transition flex items-center gap-2.5">3.5 Line & Circle Intersections</button></li>
+          </ul>
+        </div>
+
+        <!-- Interactive Quiz Tab -->
+        <div class="pt-2 border-t border-slate-200">
+          <button data-nav="quiz" class="nav-item w-full text-left px-3 py-2.5 rounded-xl text-sm font-semibold transition flex items-center justify-between border border-transparent">
+            <span class="flex items-center gap-2">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+              </svg>
+              Interactive Practice Quiz
+            </span>
+            <span id="sidebar-score-badge" class="text-xs font-bold px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-700">0/12</span>
+          </button>
+        </div>
+      </nav>
+
+      <!-- Sidebar Footer -->
+      <div class="p-4 border-t border-slate-200 text-[11px] text-slate-400 bg-slate-50/70">
+        Reference: Sue Pemberton (2018), <span class="italic">Cambridge International AS & A Level Mathematics: Pure Mathematics 1</span>.
+      </div>
+    </aside>
+
+    <!-- Main Content Container -->
+    <main class="flex-1 min-w-0 px-4 py-6 sm:px-6 lg:px-10 lg:py-8 max-w-6xl mx-auto w-full">
+      <div id="app-content" class="space-y-6">
+        <!-- Dynamic view content rendered here -->
+      </div>
+    </main>
+  </div>
+
+  <!-- Application JavaScript -->
+  <script>
+    // =========================================================================
+    // 1. GLOBAL UTILITIES & KATEX RENDERING HELPER
+    // =========================================================================
+
+    function renderMath(el) {
+      if (typeof renderMathInElement === 'function') {
+        try {
+          renderMathInElement(el || document.body, {
+            delimiters: [
+              { left: '$$', right: '$$', display: true },
+              { left: '\\[', right: '\\]', display: true },
+              { left: '$', right: '$', display: false },
+              { left: '\\(', right: '\\)', display: false }
+            ],
+            throwOnError: false
+          });
+        } catch (err) {
+          console.warn('KaTeX render warning:', err);
+        }
+      }
+    }
+
+    function fmt(n, digits = 2) {
+      if (Math.abs(n) < 1e-9) return '0';
+      const rounded = Number(n.toFixed(digits));
+      return Object.is(rounded, -0) ? '0' : String(rounded);
+    }
+
+    function signed(n, digits = 2) {
+      const val = Number(n.toFixed(digits));
+      if (Math.abs(val) < 1e-9) return '';
+      return val > 0 ? `+ ${fmt(val, digits)}` : `- ${fmt(Math.abs(val), digits)}`;
+    }
+
+    function gcd(a, b) {
+      a = Math.abs(Math.round(a));
+      b = Math.abs(Math.round(b));
+      while (b) {
+        const t = b;
+        b = a % b;
+        a = t;
+      }
+      return a || 1;
+    }
+
+    /** Formats a positive integer N as an exact simplified surd k\sqrt{m} */
+    function formatExactSurd(n) {
+      const intN = Math.round(n);
+      if (Math.abs(n - intN) > 1e-6 || intN < 0) return fmt(Math.sqrt(n), 3);
+      if (intN === 0) return '0';
+      let outside = 1;
+      let inside = intN;
+      for (let d = 2; d * d <= inside; d++) {
+        while (inside % (d * d) === 0) {
+          outside *= d;
+          inside /= d * d;
+        }
+      }
+      if (inside === 1) return `${outside}`;
+      if (outside === 1) return `\\sqrt{${inside}}`;
+      return `${outside}\\sqrt{${inside}}`;
+    }
+
+    // =========================================================================
+    // 2. REUSABLE HiDPI HTML5 CANVAS GRAPHING ENGINE
+    // =========================================================================
+
+    class GraphCanvas {
+      constructor(canvasId, options = {}) {
+        this.canvas = document.getElementById(canvasId);
+        if (!this.canvas) return;
+        this.ctx = this.canvas.getContext('2d');
+        this.xMin = options.xMin ?? -8;
+        this.xMax = options.xMax ?? 8;
+        this.yMin = options.yMin ?? -6;
+        this.yMax = options.yMax ?? 6;
+        this.gridStep = options.gridStep ?? 1;
+        this.equalAspect = options.equalAspect ?? true;
+        this.width = 0;
+        this.height = 0;
+        this.resize();
+      }
+
+      resize() {
+        if (!this.canvas) return;
+        const rect = this.canvas.parentElement.getBoundingClientRect();
+        const dpr = window.devicePixelRatio || 1;
+        this.width = Math.max(280, rect.width);
+        this.height = Math.max(240, rect.height);
+        this.canvas.width = Math.round(this.width * dpr);
+        this.canvas.height = Math.round(this.height * dpr);
+        this.ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+        if (this.equalAspect) {
+          const ySpan = this.yMax - this.yMin;
+          const aspect = this.width / this.height;
+          const xCenter = (this.xMin + this.xMax) / 2;
+          const xHalf = (ySpan * aspect) / 2;
+          this.viewXMin = xCenter - xHalf;
+          this.viewXMax = xCenter + xHalf;
+          this.viewYMin = this.yMin;
+          this.viewYMax = this.yMax;
+        } else {
+          this.viewXMin = this.xMin;
+          this.viewXMax = this.xMax;
+          this.viewYMin = this.yMin;
+          this.viewYMax = this.yMax;
+        }
+      }
+
+      toPxX(x) {
+        return ((x - this.viewXMin) / (this.viewXMax - this.viewXMin)) * this.width;
+      }
+
+      toPxY(y) {
+        return ((this.viewYMax - y) / (this.viewYMax - this.viewYMin)) * this.height;
+      }
+
+      toMathX(px) {
+        return this.viewXMin + (px / this.width) * (this.viewXMax - this.viewXMin);
+      }
+
+      toMathY(py) {
+        return this.viewYMax - (py / this.height) * (this.viewYMax - this.viewYMin);
+      }
+
+      clear() {
+        this.ctx.clearRect(0, 0, this.width, this.height);
+        this.ctx.fillStyle = '#ffffff';
+        this.ctx.fillRect(0, 0, this.width, this.height);
+      }
+
+      drawGrid() {
+        const ctx = this.ctx;
+        const step = this.gridStep;
+
+        ctx.strokeStyle = '#f1f5f9';
+        ctx.lineWidth = 1;
+        ctx.beginPath();
+        const startX = Math.ceil(this.viewXMin / step) * step;
+        for (let x = startX; x <= this.viewXMax; x += step) {
+          const px = this.toPxX(x);
+          ctx.moveTo(px, 0);
+          ctx.lineTo(px, this.height);
+        }
+        const startY = Math.ceil(this.viewYMin / step) * step;
+        for (let y = startY; y <= this.viewYMax; y += step) {
+          const py = this.toPxY(y);
+          ctx.moveTo(0, py);
+          ctx.lineTo(this.width, py);
+        }
+        ctx.stroke();
+
+        ctx.strokeStyle = '#64748b';
+        ctx.lineWidth = 1.5;
+        ctx.beginPath();
+        if (this.viewYMin <= 0 && this.viewYMax >= 0) {
+          const y0 = this.toPxY(0);
+          ctx.moveTo(0, y0);
+          ctx.lineTo(this.width, y0);
+        }
+        if (this.viewXMin <= 0 && this.viewXMax >= 0) {
+          const x0 = this.toPxX(0);
+          ctx.moveTo(x0, 0);
+          ctx.lineTo(x0, this.height);
+        }
+        ctx.stroke();
+
+        ctx.fillStyle = '#64748b';
+        ctx.font = '11px Inter, sans-serif';
+        const y0 = Math.min(Math.max(this.toPxY(0), 14), this.height - 16);
+        const x0 = Math.min(Math.max(this.toPxX(0), 18), this.width - 20);
+
+        const labelStep = (this.viewXMax - this.viewXMin) > 22 ? step * 2 : step;
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'top';
+        for (let x = Math.ceil(this.viewXMin / labelStep) * labelStep; x <= this.viewXMax; x += labelStep) {
+          if (Math.abs(x) < 1e-6) continue;
+          const px = this.toPxX(x);
+          if (px > 12 && px < this.width - 12) {
+            ctx.fillText(fmt(x, 1), px, y0 + 5);
+          }
+        }
+
+        ctx.textAlign = 'right';
+        ctx.textBaseline = 'middle';
+        for (let y = Math.ceil(this.viewYMin / labelStep) * labelStep; y <= this.viewYMax; y += labelStep) {
+          if (Math.abs(y) < 1e-6) continue;
+          const py = this.toPxY(y);
+          if (py > 12 && py < this.height - 12) {
+            ctx.fillText(fmt(y, 1), x0 - 6, py);
+          }
+        }
+
+        ctx.fillStyle = '#334155';
+        ctx.font = 'bold 12px Inter, sans-serif';
+        ctx.textAlign = 'right';
+        ctx.textBaseline = 'top';
+        ctx.fillText('O', x0 - 5, y0 + 4);
+        ctx.fillText('x', this.width - 8, y0 - 16);
+        ctx.textAlign = 'left';
+        ctx.fillText('y', x0 + 8, 6);
+      }
+
+      plotFunction(fn, color = '#4f46e5', lineWidth = 2.5, dashed = false, dMin = null, dMax = null) {
+        const ctx = this.ctx;
+        const minX = dMin !== null ? Math.max(this.viewXMin, dMin) : this.viewXMin;
+        const maxX = dMax !== null ? Math.min(this.viewXMax, dMax) : this.viewXMax;
+        if (minX > maxX) return;
+
+        const samples = 500;
+        const dx = (maxX - minX) / samples;
+        ctx.save();
+        ctx.strokeStyle = color;
+        ctx.lineWidth = lineWidth;
+        if (dashed) ctx.setLineDash([6, 5]);
+        ctx.beginPath();
+
+        let started = false;
+        let prevY = null;
+        for (let i = 0; i <= samples; i++) {
+          const x = minX + i * dx;
+          const y = fn(x);
+          if (typeof y !== 'number' || !isFinite(y) || isNaN(y)) {
+            started = false;
+            prevY = null;
+            continue;
+          }
+          if (prevY !== null && Math.abs(y - prevY) > (this.viewYMax - this.viewYMin) * 0.8) {
+            started = false;
+          }
+          const px = this.toPxX(x);
+          const py = this.toPxY(y);
+          if (!started) {
+            ctx.moveTo(px, py);
+            started = true;
+          } else {
+            ctx.lineTo(px, py);
+          }
+          prevY = y;
+        }
+        ctx.stroke();
+        ctx.restore();
+      }
+
+      plotParametric(fnX, fnY, tMin, tMax, color = '#4f46e5', lineWidth = 2.5, dashed = false) {
+        const ctx = this.ctx;
+        const samples = 400;
+        const dt = (tMax - tMin) / samples;
+        ctx.save();
+        ctx.strokeStyle = color;
+        ctx.lineWidth = lineWidth;
+        if (dashed) ctx.setLineDash([6, 5]);
+        ctx.beginPath();
+        let started = false;
+        for (let i = 0; i <= samples; i++) {
+          const t = tMin + i * dt;
+          const x = fnX(t);
+          const y = fnY(t);
+          if (!isFinite(x) || !isFinite(y)) {
+            started = false;
+            continue;
+          }
+          const px = this.toPxX(x);
+          const py = this.toPxY(y);
+          if (!started) {
+            ctx.moveTo(px, py);
+            started = true;
+          } else {
+            ctx.lineTo(px, py);
+          }
+        }
+        ctx.stroke();
+        ctx.restore();
+      }
+
+      drawLine(x1, y1, x2, y2, color = '#64748b', lineWidth = 2, dashed = false) {
+        const ctx = this.ctx;
+        ctx.save();
+        ctx.strokeStyle = color;
+        ctx.lineWidth = lineWidth;
+        if (dashed) ctx.setLineDash([6, 5]);
+        ctx.beginPath();
+        ctx.moveTo(this.toPxX(x1), this.toPxY(y1));
+        ctx.lineTo(this.toPxX(x2), this.toPxY(y2));
+        ctx.stroke();
+        ctx.restore();
+      }
+
+      drawCircle(cx, cy, r, color = '#4f46e5', fillColor = 'rgba(79, 70, 229, 0.08)', lineWidth = 2.5) {
+        const ctx = this.ctx;
+        const px = this.toPxX(cx);
+        const py = this.toPxY(cy);
+        const rx = Math.abs(this.toPxX(cx + r) - px);
+        const ry = Math.abs(this.toPxY(cy + r) - py);
+        ctx.save();
+        ctx.beginPath();
+        ctx.ellipse(px, py, rx, ry, 0, 0, Math.PI * 2);
+        if (fillColor) {
+          ctx.fillStyle = fillColor;
+          ctx.fill();
+        }
+        ctx.strokeStyle = color;
+        ctx.lineWidth = lineWidth;
+        ctx.stroke();
+        ctx.restore();
+      }
+
+      drawPoint(x, y, color = '#e11d48', label = '', radius = 5.5, labelOffset = [8, -8]) {
+        const ctx = this.ctx;
+        const px = this.toPxX(x);
+        const py = this.toPxY(y);
+        ctx.save();
+        ctx.beginPath();
+        ctx.arc(px, py, radius, 0, Math.PI * 2);
+        ctx.fillStyle = color;
+        ctx.fill();
+        ctx.lineWidth = 2;
+        ctx.strokeStyle = '#ffffff';
+        ctx.stroke();
+
+        if (label) {
+          ctx.font = 'bold 12px Inter, sans-serif';
+          ctx.fillStyle = '#0f172a';
+          ctx.textAlign = 'left';
+          ctx.textBaseline = 'middle';
+          ctx.fillText(label, px + labelOffset[0], py + labelOffset[1]);
+        }
+        ctx.restore();
+      }
+    }
+
+    let activeRedrawFn = null;
+    window.addEventListener('resize', () => {
+      if (typeof activeRedrawFn === 'function') {
+        activeRedrawFn();
+      }
+    });
+
+    // =========================================================================
+    // 3. WORKED EXAMPLE HELPER COMPONENT
+    // =========================================================================
+
+    function workedExampleHTML(id, title, questionLatex, stepsArray) {
+      const stepsHTML = stepsArray.map((s, idx) => `
+        <div class="flex gap-3 items-start">
+          <span class="flex-shrink-0 w-6 h-6 rounded-full bg-indigo-100 text-indigo-700 text-xs font-bold flex items-center justify-center mt-0.5">${idx + 1}</span>
+          <div class="text-sm text-slate-700 leading-relaxed flex-1">${s}</div>
+        </div>
+      `).join('');
+
+      return `
+        <section class="bg-white rounded-2xl border border-slate-200 shadow-xs overflow-hidden">
+          <div class="px-5 py-4 bg-slate-50 border-b border-slate-200 flex items-center justify-between flex-wrap gap-2">
+            <div class="flex items-center gap-2">
+              <span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-amber-100 text-amber-800">Cambridge Worked Example</span>
+              <h3 class="font-bold text-slate-800 text-sm sm:text-base">${title}</h3>
+            </div>
+            <button onclick="toggleExample('${id}')" id="btn-ex-${id}" class="text-xs font-semibold px-3 py-1.5 rounded-lg bg-indigo-600 text-white hover:bg-indigo-700 transition">
+              Show Solution
+            </button>
+          </div>
+          <div class="p-5 space-y-4">
+            <div class="text-sm sm:text-base text-slate-800 leading-relaxed bg-slate-50/70 p-4 rounded-xl border border-slate-100">
+              ${questionLatex}
+            </div>
+            <div id="sol-ex-${id}" class="hidden space-y-3 pt-2 border-t border-slate-100">
+              <p class="text-xs font-bold uppercase tracking-wider text-emerald-700">Step-by-Step Mark Scheme Method:</p>
+              ${stepsHTML}
+            </div>
+          </div>
+        </section>
+      `;
+    }
+
+    function toggleExample(id) {
+      const sol = document.getElementById(`sol-ex-${id}`);
+      const btn = document.getElementById(`btn-ex-${id}`);
+      if (!sol || !btn) return;
+      const isHidden = sol.classList.contains('hidden');
+      sol.classList.toggle('hidden');
+      btn.textContent = isHidden ? 'Hide Solution' : 'Show Solution';
+      if (isHidden) renderMath(sol);
+    }
+
+    // =========================================================================
+    // 4. CHAPTER 2 & CHAPTER 3 VIEW DEFINITIONS
+    // =========================================================================
+
+    const VIEWS = {
+      // -----------------------------------------------------------------------
+      // 2.1 CONCEPT OF A FUNCTION
+      // -----------------------------------------------------------------------
+      '2.1': {
+        render() {
+          return `
+            <div class="space-y-6">
+              <header class="bg-white rounded-2xl border border-slate-200 p-6 shadow-xs">
+                <span class="text-xs font-bold uppercase tracking-wider text-indigo-600">Chapter 2 • Functions</span>
+                <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 mt-1">2.1 Concept of a Function</h2>
+                <p class="text-slate-600 mt-2 text-sm sm:text-base leading-relaxed">
+                  A <strong>function</strong> is a mapping that assigns each input element in the <strong>domain</strong> to <strong>exactly one</strong> output element in the <strong>codomain</strong>. The set of all actual output values produced is called the <strong>range</strong>. A <em>one-to-many</em> relation is <strong>not</strong> a function.
+                </p>
+                <div class="grid sm:grid-cols-2 gap-3 mt-4">
+                  <div class="p-4 rounded-xl bg-indigo-50/70 border border-indigo-100 text-sm">
+                    <p class="font-bold text-indigo-900 mb-1">Vertical Line Test (Function Check)</p>
+                    <p class="text-slate-700">A graph represents a valid <strong>function</strong> if every vertical line $x = k$ intersects the graph at <strong>at most one point</strong>.</p>
+                  </div>
+                  <div class="p-4 rounded-xl bg-emerald-50/70 border border-emerald-100 text-sm">
+                    <p class="font-bold text-emerald-900 mb-1">Horizontal Line Test (One-to-One Check)</p>
+                    <p class="text-slate-700">A function is <strong>one-to-one</strong> if every horizontal line $y = k$ intersects the graph at <strong>at most one point</strong> (otherwise it is <em>many-to-one</em>).</p>
+                  </div>
+                </div>
+              </header>
+
+              <!-- Interactive Simulator -->
+              <section class="bg-white rounded-2xl border border-slate-200 p-5 shadow-xs space-y-4">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                  <h3 class="font-bold text-slate-900 text-lg">Vertical & Horizontal Line Test Simulator</h3>
+                  <div id="v21-badges" class="flex flex-wrap gap-2"></div>
+                </div>
+
+                <div class="grid lg:grid-cols-3 gap-5">
+                  <div class="lg:col-span-2">
+                    <div class="canvas-wrapper border border-slate-200 rounded-xl overflow-hidden bg-white">
+                      <canvas id="canvas-21" class="math-canvas"></canvas>
+                    </div>
+                  </div>
+                  <div class="space-y-4 bg-slate-50 p-4 rounded-xl border border-slate-200">
+                    <div>
+                      <label class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-1.5">Select Curve</label>
+                      <select id="v21-curve" class="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm font-medium focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                        <option value="x2">y = x² (Quadratic — Many-to-One)</option>
+                        <option value="x3">y = x³ − 3x (Cubic — Many-to-One)</option>
+                        <option value="lin">y = 2x + 1 (Linear — One-to-One)</option>
+                        <option value="xy2">y² = x (Horizontal Parabola — Not a Function)</option>
+                        <option value="circ">x² + y² = 16 (Circle — Not a Function)</option>
+                      </select>
+                    </div>
+
+                    <div>
+                      <label class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-1.5">Test Line Mode</label>
+                      <div class="grid grid-cols-3 gap-1.5">
+                        <button data-mode="both" class="v21-mode-btn px-2 py-1.5 rounded-lg text-xs font-semibold border transition">Both</button>
+                        <button data-mode="vert" class="v21-mode-btn px-2 py-1.5 rounded-lg text-xs font-semibold border transition">Vertical</button>
+                        <button data-mode="horiz" class="v21-mode-btn px-2 py-1.5 rounded-lg text-xs font-semibold border transition">Horizontal</button>
+                      </div>
+                    </div>
+
+                    <div id="v21-vctrl" class="p-3 rounded-lg bg-white border border-slate-200 space-y-2">
+                      <div class="flex justify-between text-xs font-bold text-indigo-700">
+                        <span>Vertical Line: $x = k$</span>
+                        <span id="v21-vcount" class="font-mono">1 intersection</span>
+                      </div>
+                      <input type="range" id="v21-vx" min="-5" max="5" step="0.25" value="2" class="w-full accent-indigo-600" />
+                      <div class="text-xs text-slate-500 font-mono">Sweep position: x = <strong id="v21-vx-val">2</strong></div>
+                    </div>
+
+                    <div id="v21-hctrl" class="p-3 rounded-lg bg-white border border-slate-200 space-y-2">
+                      <div class="flex justify-between text-xs font-bold text-emerald-700">
+                        <span>Horizontal Line: $y = k$</span>
+                        <span id="v21-hcount" class="font-mono">2 intersections</span>
+                      </div>
+                      <input type="range" id="v21-hy" min="-4.5" max="4.5" step="0.25" value="2" class="w-full accent-emerald-600" />
+                      <div class="text-xs text-slate-500 font-mono">Sweep position: y = <strong id="v21-hy-val">2</strong></div>
+                    </div>
+
+                    <div id="v21-summary" class="text-xs text-slate-700 bg-white p-3 rounded-lg border border-slate-200 leading-relaxed"></div>
+                  </div>
+                </div>
+              </section>
+
+              ${workedExampleHTML(
+                '21',
+                'Finding the Range of a Quadratic Function over a Restricted Domain',
+                'The function $f$ is defined by $f(x) = x^2 - 4x + 7$ for the domain $1 \\le x \\le 5$. Find the <strong>range</strong> of $f$ and state whether $f$ is one-to-one or many-to-one.',
+                [
+                  'Express $f(x)$ in completed square form: $$f(x) = (x - 2)^2 - 4 + 7 = (x - 2)^2 + 3$$',
+                  'The vertex is at $(2, 3)$, which lies inside the domain $1 \\le x \\le 5$. Thus the minimum value of $f(x)$ is $3$.',
+                  'Evaluate $f(x)$ at the domain endpoints: $f(1) = (1 - 2)^2 + 3 = 4$ and $f(5) = (5 - 2)^2 + 3 = 12$.',
+                  'Hence the <strong>range</strong> of $f$ is $3 \\le f(x) \\le 12$. Since $f(1) = f(3) = 4$, $f$ is a <strong>many-to-one</strong> function.'
+                ]
+              )}
+            </div>
+          `;
+        },
+        init() {
+          const graph = new GraphCanvas('canvas-21', { xMin: -7, xMax: 7, yMin: -5, yMax: 5 });
+          const curveSel = document.getElementById('v21-curve');
+          const vSlider = document.getElementById('v21-vx');
+          const hSlider = document.getElementById('v21-hy');
+          const modeBtns = document.querySelectorAll('.v21-mode-btn');
+          let testMode = 'both'; // 'both', 'vert', 'horiz'
+
+          function updateModeUI() {
+            modeBtns.forEach(btn => {
+              const active = btn.dataset.mode === testMode;
+              btn.className = `v21-mode-btn px-2 py-1.5 rounded-lg text-xs font-semibold border transition ${
+                active ? 'bg-indigo-600 text-white border-indigo-600' : 'bg-white text-slate-700 border-slate-300 hover:bg-slate-100'
+              }`;
+            });
+            document.getElementById('v21-vctrl').classList.toggle('hidden', testMode === 'horiz');
+            document.getElementById('v21-hctrl').classList.toggle('hidden', testMode === 'vert');
+          }
+
+          function draw() {
+            graph.resize();
+            graph.clear();
+            graph.drawGrid();
+
+            const type = curveSel.value;
+            const vx = parseFloat(vSlider.value);
+            const hy = parseFloat(hSlider.value);
+            document.getElementById('v21-vx-val').textContent = fmt(vx);
+            document.getElementById('v21-hy-val').textContent = fmt(hy);
+
+            let vIntersections = [];
+            let hIntersections = [];
+            let isFunc = true;
+            let mappingType = 'One-to-One';
+
+            if (type === 'x2') {
+              graph.plotFunction(x => x * x, '#4f46e5', 2.8);
+              vIntersections.push([vx, vx * vx]);
+              if (hy > 0) hIntersections.push([-Math.sqrt(hy), hy], [Math.sqrt(hy), hy]);
+              else if (hy === 0) hIntersections.push([0, 0]);
+              isFunc = true; mappingType = 'Many-to-One';
+            } else if (type === 'x3') {
+              graph.plotFunction(x => x * x * x - 3 * x, '#4f46e5', 2.8);
+              vIntersections.push([vx, vx * vx * vx - 3 * vx]);
+              // Find real roots of x^3 - 3x - hy = 0 numerically via sample scanning
+              for (let x = -4; x < 4; x += 0.02) {
+                const y1 = x * x * x - 3 * x - hy;
+                const y2 = (x + 0.02) ** 3 - 3 * (x + 0.02) - hy;
+                if (y1 === 0 || y1 * y2 < 0) {
+                  hIntersections.push([x + 0.01, hy]);
+                }
+              }
+              isFunc = true; mappingType = 'Many-to-One';
+            } else if (type === 'lin') {
+              graph.plotFunction(x => 2 * x + 1, '#4f46e5', 2.8);
+              vIntersections.push([vx, 2 * vx + 1]);
+              hIntersections.push([(hy - 1) / 2, hy]);
+              isFunc = true; mappingType = 'One-to-One';
+            } else if (type === 'xy2') {
+              graph.plotParametric(t => t * t, t => t, -4, 4, '#4f46e5', 2.8);
+              if (vx > 0) vIntersections.push([vx, Math.sqrt(vx)], [vx, -Math.sqrt(vx)]);
+              else if (vx === 0) vIntersections.push([0, 0]);
+              hIntersections.push([hy * hy, hy]);
+              isFunc = false; mappingType = 'One-to-Many (Not a Function)';
+            } else if (type === 'circ') {
+              graph.drawCircle(0, 0, 4, '#4f46e5', 'rgba(79, 70, 229, 0.06)', 2.8);
+              if (Math.abs(vx) < 4) {
+                const y = Math.sqrt(16 - vx * vx);
+                vIntersections.push([vx, y], [vx, -y]);
+              } else if (Math.abs(vx) === 4) {
+                vIntersections.push([vx, 0]);
+              }
+              if (Math.abs(hy) < 4) {
+                const x = Math.sqrt(16 - hy * hy);
+                hIntersections.push([x, hy], [-x, hy]);
+              } else if (Math.abs(hy) === 4) {
+                hIntersections.push([0, hy]);
+              }
+              isFunc = false; mappingType = 'Many-to-Many (Not a Function)';
+            }
+
+            if (testMode !== 'horiz') {
+              graph.drawLine(vx, graph.viewYMin, vx, graph.viewYMax, '#6366f1', 1.8, true);
+              vIntersections.forEach(([x, y]) => {
+                if (y >= graph.viewYMin && y <= graph.viewYMax) {
+                  graph.drawPoint(x, y, '#4f46e5', `(${fmt(x,1)}, ${fmt(y,1)})`, 5.5);
+                }
+              });
+            }
+
+            if (testMode !== 'vert') {
+              graph.drawLine(graph.viewXMin, hy, graph.viewXMax, hy, '#10b981', 1.8, true);
+              hIntersections.forEach(([x, y]) => {
+                if (x >= graph.viewXMin && x <= graph.viewXMax) {
+                  graph.drawPoint(x, y, '#059669', '', 5);
+                }
+              });
+            }
+
+            document.getElementById('v21-vcount').textContent = `${vIntersections.length} intersection${vIntersections.length === 1 ? '' : 's'}`;
+            document.getElementById('v21-hcount').textContent = `${hIntersections.length} intersection${hIntersections.length === 1 ? '' : 's'}`;
+
+            document.getElementById('v21-badges').innerHTML = `
+              <span class="px-3 py-1 rounded-full text-xs font-bold ${isFunc ? 'bg-emerald-100 text-emerald-800' : 'bg-rose-100 text-rose-800'}">
+                ${isFunc ? '✓ Valid Function' : '✕ Not a Function'}
+              </span>
+              <span class="px-3 py-1 rounded-full text-xs font-bold bg-indigo-100 text-indigo-800">
+                ${mappingType}
+              </span>
+            `;
+
+            document.getElementById('v21-summary').innerHTML = isFunc
+              ? `Every input $x$ maps to at most one output $y$ (passes the Vertical Line Test). Mapping type: <strong>${mappingType}</strong>.`
+              : `A single input $x$ can produce <strong>two distinct $y$-values</strong>, failing the Vertical Line Test. Therefore, this relation is <strong>not a function</strong>.`;
+            renderMath(document.getElementById('v21-summary'));
+          }
+
+          modeBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+              testMode = btn.dataset.mode;
+              updateModeUI();
+              draw();
+            });
+          });
+          [curveSel, vSlider, hSlider].forEach(el => el.addEventListener('input', draw));
+          updateModeUI();
+          activeRedrawFn = draw;
+          draw();
+        }
+      },
+
+      // -----------------------------------------------------------------------
+      // 2.2 COMPOSITE FUNCTIONS
+      // -----------------------------------------------------------------------
+      '2.2': {
+        render() {
+          return `
+            <div class="space-y-6">
+              <header class="bg-white rounded-2xl border border-slate-200 p-6 shadow-xs">
+                <span class="text-xs font-bold uppercase tracking-wider text-indigo-600">Chapter 2 • Functions</span>
+                <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 mt-1">2.2 Composite Functions</h2>
+                <p class="text-slate-600 mt-2 text-sm sm:text-base leading-relaxed">
+                  The composite function $\\mathrm{fg}(x)$ means applying function $g$ first to $x$, and then applying function $f$ to the output: $\\mathrm{fg}(x) = f(g(x))$. In general, composition of functions is <strong>not commutative</strong>: $\\mathrm{fg}(x) \\neq \\mathrm{gf}(x)$.
+                </p>
+                <div class="mt-4 p-4 rounded-xl bg-amber-50 border border-amber-200 text-sm text-amber-900">
+                  <strong>Existence Condition:</strong> The composite function $\\mathrm{fg}(x)$ is defined if and only if the <strong>Range of $g$ is a subset of the Domain of $f$</strong> ($\\text{R}_g \\subseteq \\text{D}_f$).
+                </div>
+              </header>
+
+              <!-- Interactive Function Machine Simulator -->
+              <section class="bg-white rounded-2xl border border-slate-200 p-5 shadow-xs space-y-5">
+                <div class="flex flex-wrap items-center justify-between gap-3">
+                  <h3 class="font-bold text-slate-900 text-lg">Composite Function Machine Simulator</h3>
+                  <div class="flex flex-wrap gap-2">
+                    <select id="v22-preset" class="rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-sm font-medium focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                      <option value="p1">f(x) = 2x + 1, g(x) = x² − 3</option>
+                      <option value="p2">f(x) = √x (x ≥ 0), g(x) = x − 4 (Domain Check)</option>
+                      <option value="p3">f(x) = 1 / (x − 1) (x ≠ 1), g(x) = 2x − 3</option>
+                    </select>
+                    <button id="v22-swap" class="px-3 py-1.5 rounded-lg bg-indigo-600 text-white text-sm font-semibold hover:bg-indigo-700 transition">
+                      Swap Order: fg(x) ⇄ gf(x)
+                    </button>
+                  </div>
+                </div>
+
+                <!-- Input x Slider -->
+                <div class="bg-slate-50 p-4 rounded-xl border border-slate-200 flex flex-col sm:flex-row sm:items-center gap-4">
+                  <div class="flex items-center gap-3">
+                    <label for="v22-x" class="text-sm font-bold text-slate-700 whitespace-nowrap">Input $x$ =</label>
+                    <input type="number" id="v22-x-num" value="3" step="0.5" min="-10" max="15" class="w-20 rounded-lg border border-slate-300 px-2.5 py-1.5 text-sm font-mono font-bold text-center bg-white" />
+                  </div>
+                  <input type="range" id="v22-x" min="-6" max="12" step="0.5" value="3" class="flex-1 accent-indigo-600" />
+                  <span id="v22-order-badge" class="px-3 py-1 rounded-full text-xs font-bold bg-indigo-100 text-indigo-800 whitespace-nowrap">Order: fg(x) = f(g(x))</span>
+                </div>
+
+                <!-- Visual Pipeline Diagram -->
+                <div id="v22-pipeline" class="grid grid-cols-1 md:grid-cols-5 items-center gap-3 py-2"></div>
+
+                <!-- Step-by-step KaTeX Output -->
+                <div id="v22-steps" class="p-4 rounded-xl bg-slate-50 border border-slate-200 text-sm space-y-2"></div>
+              </section>
+
+              ${workedExampleHTML(
+                '22',
+                'Solving an Equation Involving Composite Functions',
+                'Functions $f$ and $g$ are defined by $f(x) = 2x - 1$ and $g(x) = x^2 + 3$ for $x \\in \\mathbb{R}$. Solve the equation $\\mathrm{fg}(x) = \\mathrm{gf}(x)$.',
+                [
+                  'Find $\\mathrm{fg}(x) = f(g(x)) = 2(x^2 + 3) - 1 = 2x^2 + 5$.',
+                  'Find $\\mathrm{gf}(x) = g(f(x)) = (2x - 1)^2 + 3 = 4x^2 - 4x + 1 + 3 = 4x^2 - 4x + 4$.',
+                  'Equate both expressions: $$2x^2 + 5 = 4x^2 - 4x + 4 \\implies 2x^2 - 4x - 1 = 0$$',
+                  'Apply the quadratic formula: $$x = \\frac{4 \\pm \\sqrt{(-4)^2 - 4(2)(-1)}}{4} = \\frac{4 \\pm \\sqrt{24}}{4} = 1 \\pm \\frac{\\sqrt{6}}{2}$$'
+                ]
+              )}
+            </div>
+          `;
+        },
+        init() {
+          const presets = {
+            p1: {
+              fLabel: 'f(x) = 2x + 1', gLabel: 'g(x) = x^2 - 3',
+              f: x => 2 * x + 1, g: x => x * x - 3,
+              fDomainCheck: () => true, gDomainCheck: () => true,
+              fDomainText: 'x \\in \\mathbb{R}', gDomainText: 'x \\in \\mathbb{R}',
+              fgCondText: '\\text{Range}(g) = [-3, \\infty) \\subseteq \\text{Domain}(f) = \\mathbb{R} \\; (\\text{Valid for all } x \\in \\mathbb{R})'
+            },
+            p2: {
+              fLabel: 'f(x) = \\sqrt{x}', gLabel: 'g(x) = x - 4',
+              f: x => Math.sqrt(x), g: x => x - 4,
+              fDomainCheck: x => x >= 0, gDomainCheck: () => true,
+              fDomainText: 'x \\ge 0', gDomainText: 'x \\in \\mathbb{R}',
+              fgCondText: '\\text{Requires } g(x) \\in \\text{Domain}(f) \\implies x - 4 \\ge 0 \\implies x \\ge 4'
+            },
+            p3: {
+              fLabel: 'f(x) = \\frac{1}{x - 1}', gLabel: 'g(x) = 2x - 3',
+              f: x => 1 / (x - 1), g: x => 2 * x - 3,
+              fDomainCheck: x => Math.abs(x - 1) > 1e-9, gDomainCheck: () => true,
+              fDomainText: 'x \\neq 1', gDomainText: 'x \\in \\mathbb{R}',
+              fgCondText: '\\text{Requires } g(x) \\neq 1 \\implies 2x - 3 \\neq 1 \\implies x \\neq 2'
+            }
+          };
+
+          let mode = 'fg';
+          const presetSel = document.getElementById('v22-preset');
+          const swapBtn = document.getElementById('v22-swap');
+          const xSlider = document.getElementById('v22-x');
+          const xNum = document.getElementById('v22-x-num');
+
+          function update() {
+            const p = presets[presetSel.value];
+            const x = parseFloat(xNum.value) || 0;
+            const isFG = mode === 'fg';
+
+            const firstFn = isFG ? p.g : p.f;
+            const secondFn = isFG ? p.f : p.g;
+            const firstName = isFG ? 'g' : 'f';
+            const secondName = isFG ? 'f' : 'g';
+            const firstLabel = isFG ? p.gLabel : p.fLabel;
+            const secondLabel = isFG ? p.fLabel : p.gLabel;
+            const firstOk = (isFG ? p.gDomainCheck : p.fDomainCheck)(x);
+            const midVal = firstOk ? firstFn(x) : NaN;
+            const secondOk = firstOk && (isFG ? p.fDomainCheck : p.gDomainCheck)(midVal);
+            const finalVal = secondOk ? secondFn(midVal) : NaN;
+
+            document.getElementById('v22-order-badge').textContent = isFG
+              ? 'Order: fg(x) = f(g(x))'
+              : 'Order: gf(x) = g(f(x))';
+
+            const pipe = document.getElementById('v22-pipeline');
+            pipe.innerHTML = `
+              <div class="p-4 rounded-xl bg-slate-100 border border-slate-300 text-center">
+                <div class="text-xs font-bold uppercase text-slate-500">Input</div>
+                <div class="text-xl font-extrabold text-slate-900 font-mono mt-1">x = ${fmt(x)}</div>
+              </div>
+
+              <div class="p-4 rounded-xl ${firstOk ? 'bg-indigo-50 border-indigo-300' : 'bg-rose-50 border-rose-300'} border-2 text-center">
+                <div class="text-xs font-bold uppercase ${firstOk ? 'text-indigo-600' : 'text-rose-600'}">Inner Function: $${firstName}$</div>
+                <div class="text-sm font-semibold text-slate-800 mt-1">$${firstLabel}$</div>
+              </div>
+
+              <div class="p-4 rounded-xl ${firstOk ? 'bg-amber-50 border-amber-200' : 'bg-rose-100 border-rose-300'} border text-center">
+                <div class="text-xs font-bold uppercase text-amber-700">Intermediate Value</div>
+                <div class="text-lg font-extrabold font-mono mt-1 ${firstOk ? 'text-amber-900' : 'text-rose-700'}">
+                  ${firstOk ? `${firstName}(${fmt(x)}) = ${fmt(midVal)}` : 'Undefined'}
+                </div>
+              </div>
+
+              <div class="p-4 rounded-xl ${secondOk ? 'bg-emerald-50 border-emerald-300' : 'bg-rose-50 border-rose-300'} border-2 text-center">
+                <div class="text-xs font-bold uppercase ${secondOk ? 'text-emerald-600' : 'text-rose-600'}">Outer Function: $${secondName}$</div>
+                <div class="text-sm font-semibold text-slate-800 mt-1">$${secondLabel}$</div>
+              </div>
+
+              <div class="p-4 rounded-xl ${secondOk ? 'bg-emerald-600 text-white' : 'bg-rose-600 text-white'} text-center shadow-sm">
+                <div class="text-xs font-bold uppercase opacity-90">Output $${secondName}${firstName}(x)$</div>
+                <div class="text-xl font-extrabold font-mono mt-1">
+                  ${secondOk ? fmt(finalVal) : 'UNDEFINED'}
+                </div>
+              </div>
+            `;
+
+            const stepsEl = document.getElementById('v22-steps');
+            const condLine = isFG ? `<p class="text-xs text-slate-600"><strong>Domain Condition for $\\mathrm{fg}(x)$:</strong> $${p.fgCondText}$</p>` : '';
+
+            if (!firstOk) {
+              stepsEl.innerHTML = `${condLine}<p class="text-rose-700 font-semibold">⚠️ Input $x = ${fmt(x)}$ is outside the domain of $${firstName}$ ($${isFG ? p.gDomainText : p.fDomainText}$), so the machine stops at Step 1.</p>`;
+            } else if (!secondOk) {
+              stepsEl.innerHTML = `
+                ${condLine}
+                <p><strong>Step 1 (Inner):</strong> $${firstName}(${fmt(x)}) = ${fmt(midVal)}$</p>
+                <p class="text-rose-700 font-semibold">⚠️ <strong>Existence Condition Violated!</strong> The intermediate value $${fmt(midVal)}$ is not in the domain of $${secondName}$ ($${isFG ? p.fDomainText : p.gDomainText}$). Increase $x$ so that the output of $${firstName}$ lies within $\\text{Domain}(${secondName})$.</p>
+              `;
+            } else {
+              stepsEl.innerHTML = `
+                ${condLine}
+                <p><strong>Step 1 (Inner Function):</strong> $${firstName}(${fmt(x)}) = ${fmt(midVal)}$</p>
+                <p><strong>Step 2 (Outer Function):</strong> $${secondName}(${fmt(midVal)}) = ${fmt(finalVal)}$</p>
+                <p class="text-emerald-700 font-semibold">✓ Therefore, $${secondName}${firstName}(${fmt(x)}) = ${fmt(finalVal)}$.</p>
+              `;
+            }
+            renderMath(pipe);
+            renderMath(stepsEl);
+          }
+
+          xSlider.addEventListener('input', () => { xNum.value = xSlider.value; update(); });
+          xNum.addEventListener('input', () => { xSlider.value = xNum.value; update(); });
+          presetSel.addEventListener('change', update);
+          swapBtn.addEventListener('click', () => { mode = mode === 'fg' ? 'gf' : 'fg'; update(); });
+          activeRedrawFn = null;
+          update();
+        }
+      },
+
+      // -----------------------------------------------------------------------
+      // 2.3 INVERSE OF A FUNCTION
+      // -----------------------------------------------------------------------
+      '2.3': {
+        render() {
+          return `
+            <div class="space-y-6">
+              <header class="bg-white rounded-2xl border border-slate-200 p-6 shadow-xs">
+                <span class="text-xs font-bold uppercase tracking-wider text-indigo-600">Chapter 2 • Functions</span>
+                <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 mt-1">2.3 Inverse of a Function</h2>
+                <p class="text-slate-600 mt-2 text-sm sm:text-base leading-relaxed">
+                  The inverse function $f^{-1}(x)$ reverses the mapping of $f(x)$ so that $f^{-1}(f(x)) = x$ and $f(f^{-1}(x)) = x$. An inverse function exists <strong>if and only if</strong> $f$ is a <strong>one-to-one</strong> function.
+                </p>
+                <div class="grid sm:grid-cols-2 gap-3 mt-4 text-sm">
+                  <div class="p-4 rounded-xl bg-indigo-50/70 border border-indigo-100">
+                    <p class="font-bold text-indigo-900 mb-1">Domain & Range Interchange</p>
+                    <p class="text-slate-700">$\\text{Domain}(f^{-1}) = \\text{Range}(f)$<br/>$\\text{Range}(f^{-1}) = \\text{Domain}(f)$</p>
+                  </div>
+                  <div class="p-4 rounded-xl bg-emerald-50/70 border border-emerald-100">
+                    <p class="font-bold text-emerald-900 mb-1">Domain Restriction</p>
+                    <p class="text-slate-700">A <em>many-to-one</em> function (such as a quadratic) can be made invertible by <strong>restricting its domain</strong> to one side of its line of symmetry.</p>
+                  </div>
+                </div>
+              </header>
+
+              <!-- Interactive Domain Restriction Simulator -->
+              <section class="bg-white rounded-2xl border border-slate-200 p-5 shadow-xs space-y-4">
+                <h3 class="font-bold text-slate-900 text-lg">Domain Restriction & Inverse Explorer: $f(x) = (x - h)^2 + k$</h3>
+                <div class="grid lg:grid-cols-3 gap-5">
+                  <div class="lg:col-span-2">
+                    <div class="canvas-wrapper border border-slate-200 rounded-xl overflow-hidden">
+                      <canvas id="canvas-23" class="math-canvas"></canvas>
+                    </div>
+                  </div>
+                  <div class="space-y-4 bg-slate-50 p-4 rounded-xl border border-slate-200">
+                    <div>
+                      <div class="flex justify-between text-xs font-bold text-slate-600 mb-1">
+                        <span>Vertex $h$ (Horizontal Shift)</span>
+                        <span id="v23-h-val" class="font-mono text-indigo-700">1</span>
+                      </div>
+                      <input type="range" id="v23-h" min="-3" max="3" step="0.5" value="1" class="w-full accent-indigo-600" />
+                    </div>
+                    <div>
+                      <div class="flex justify-between text-xs font-bold text-slate-600 mb-1">
+                        <span>Vertex $k$ (Vertical Shift)</span>
+                        <span id="v23-k-val" class="font-mono text-indigo-700">-1</span>
+                      </div>
+                      <input type="range" id="v23-k" min="-3" max="3" step="0.5" value="-1" class="w-full accent-indigo-600" />
+                    </div>
+                    <div>
+                      <label class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-2">Select Domain Restriction for $f$</label>
+                      <div class="grid grid-cols-1 gap-2">
+                        <button data-dom="all" class="v23-dom-btn px-3 py-2 rounded-lg text-xs font-semibold border transition text-left">Unrestricted: $x \\in \\mathbb{R}$ (Many-to-One)</button>
+                        <button data-dom="right" class="v23-dom-btn px-3 py-2 rounded-lg text-xs font-semibold border transition text-left">Right Branch: $x \\ge h$ (One-to-One)</button>
+                        <button data-dom="left" class="v23-dom-btn px-3 py-2 rounded-lg text-xs font-semibold border transition text-left">Left Branch: $x \\le h$ (One-to-One)</button>
+                      </div>
+                    </div>
+                    <div id="v23-info" class="p-3 rounded-lg bg-white border border-slate-200 text-xs space-y-2"></div>
+                  </div>
+                </div>
+              </section>
+
+              ${workedExampleHTML(
+                '23',
+                'Finding the Inverse of a Quadratic Function with a Restricted Domain',
+                'The function $f$ is defined by $f(x) = (x - 3)^2 + 2$ for $x \\le 3$. Find an expression for $f^{-1}(x)$ and state the domain of $f^{-1}$.',
+                [
+                  'Write $y = (x - 3)^2 + 2$ and interchange $x$ and $y$: $$x = (y - 3)^2 + 2$$',
+                  'Rearrange to make $y$ the subject: $$(y - 3)^2 = x - 2 \\implies y - 3 = \\pm\\sqrt{x - 2} \\implies y = 3 \\pm \\sqrt{x - 2}$$',
+                  'Since $\\text{Range}(f^{-1}) = \\text{Domain}(f)$ requires $y \\le 3$, we select the <strong>negative</strong> square root: $$f^{-1}(x) = 3 - \\sqrt{x - 2}$$',
+                  'The domain of $f^{-1}$ equals the range of $f$, which is $x \\ge 2$.'
+                ]
+              )}
+            </div>
+          `;
+        },
+        init() {
+          const graph = new GraphCanvas('canvas-23', { xMin: -6, xMax: 6, yMin: -5, yMax: 5 });
+          const hSlider = document.getElementById('v23-h');
+          const kSlider = document.getElementById('v23-k');
+          const domBtns = document.querySelectorAll('.v23-dom-btn');
+          let domMode = 'right';
+
+          function updateBtnStyles() {
+            domBtns.forEach(btn => {
+              const active = btn.dataset.dom === domMode;
+              btn.className = `v23-dom-btn px-3 py-2 rounded-lg text-xs font-semibold border transition text-left ${
+                active ? 'bg-indigo-600 text-white border-indigo-600' : 'bg-white text-slate-700 border-slate-300 hover:bg-slate-100'
+              }`;
+            });
+          }
+
+          function draw() {
+            graph.resize();
+            graph.clear();
+            graph.drawGrid();
+
+            const h = parseFloat(hSlider.value);
+            const k = parseFloat(kSlider.value);
+            document.getElementById('v23-h-val').textContent = fmt(h);
+            document.getElementById('v23-k-val').textContent = fmt(k);
+
+            graph.drawLine(-10, -10, 10, 10, '#94a3b8', 1.5, true);
+
+            const f = x => (x - h) * (x - h) + k;
+
+            if (domMode === 'all') {
+              graph.plotFunction(f, '#4f46e5', 2.8);
+            } else if (domMode === 'right') {
+              graph.plotFunction(f, '#c7d2fe', 2, true, graph.viewXMin, h);
+              graph.plotFunction(f, '#4f46e5', 2.8, false, h, graph.viewXMax);
+              graph.plotFunction(x => h + Math.sqrt(x - k), '#059669', 2.8, false, k, graph.viewXMax);
+            } else {
+              graph.plotFunction(f, '#c7d2fe', 2, true, h, graph.viewXMax);
+              graph.plotFunction(f, '#4f46e5', 2.8, false, graph.viewXMin, h);
+              graph.plotFunction(x => h - Math.sqrt(x - k), '#059669', 2.8, false, k, graph.viewXMax);
+            }
+
+            graph.drawPoint(h, k, '#4f46e5', `V(${fmt(h)}, ${fmt(k)})`, 5);
+            if (domMode !== 'all') {
+              graph.drawPoint(k, h, '#059669', `V'(${fmt(k)}, ${fmt(h)})`, 5);
+            }
+
+            const hTerm = h === 0 ? 'x^2' : `(x ${signed(-h)})^2`;
+            const kTerm = k === 0 ? '' : ` ${signed(k)}`;
+            const infoEl = document.getElementById('v23-info');
+
+            if (domMode === 'all') {
+              infoEl.innerHTML = `
+                <p class="font-bold text-rose-700">✕ No Inverse Exists</p>
+                <p class="text-slate-600">$f(x) = ${hTerm}${kTerm}$ is <em>many-to-one</em> on $x \\in \\mathbb{R}$, so it fails the Horizontal Line Test.</p>
+              `;
+            } else {
+              const sign = domMode === 'right' ? '+' : '-';
+              const domSym = domMode === 'right' ? '\\ge' : '\\le';
+              infoEl.innerHTML = `
+                <p class="font-bold text-emerald-700">✓ Invertible (One-to-One)</p>
+                <p>$f(x) = ${hTerm}${kTerm}$</p>
+                <p class="text-emerald-800 font-semibold">$f^{-1}(x) = ${fmt(h)} ${sign} \\sqrt{x ${signed(-k)}}$</p>
+                <div class="pt-1 border-t border-slate-100 grid grid-cols-2 gap-1 text-[11px]">
+                  <div><strong>Dom $f$:</strong> $x ${domSym} ${fmt(h)}$</div>
+                  <div><strong>Ran $f$:</strong> $y \\ge ${fmt(k)}$</div>
+                  <div><strong>Dom $f^{-1}$:</strong> $x \\ge ${fmt(k)}$</div>
+                  <div><strong>Ran $f^{-1}$:</strong> $y ${domSym} ${fmt(h)}$</div>
+                </div>
+              `;
+            }
+            renderMath(infoEl);
+          }
+
+          domBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+              domMode = btn.dataset.dom;
+              updateBtnStyles();
+              draw();
+            });
+          });
+          hSlider.addEventListener('input', draw);
+          kSlider.addEventListener('input', draw);
+          updateBtnStyles();
+          activeRedrawFn = draw;
+          draw();
+        }
+      },
+
+      // -----------------------------------------------------------------------
+      // 2.4 THE GRAPH OF A FUNCTION AND ITS INVERSE
+      // -----------------------------------------------------------------------
+      '2.4': {
+        render() {
+          return `
+            <div class="space-y-6">
+              <header class="bg-white rounded-2xl border border-slate-200 p-6 shadow-xs">
+                <span class="text-xs font-bold uppercase tracking-wider text-indigo-600">Chapter 2 • Functions</span>
+                <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 mt-1">2.4 The Graph of a Function and its Inverse</h2>
+                <p class="text-slate-600 mt-2 text-sm sm:text-base leading-relaxed">
+                  The graph of $y = f^{-1}(x)$ is the <strong>geometric reflection</strong> of the graph of $y = f(x)$ in the line $y = x$. Whenever point $P(a, b)$ lies on $y = f(x)$, its reflected image $P'(b, a)$ lies on $y = f^{-1}(x)$. Any intersection between $y = f(x)$ and $y = f^{-1}(x)$ (for an increasing function) lies on $y = x$, so it can be found by solving $f(x) = x$.
+                </p>
+              </header>
+
+              <section class="bg-white rounded-2xl border border-slate-200 p-5 shadow-xs space-y-4">
+                <h3 class="font-bold text-slate-900 text-lg">Reflection in $y = x$ Interactive Graph</h3>
+                <div class="grid lg:grid-cols-3 gap-5">
+                  <div class="lg:col-span-2">
+                    <div class="canvas-wrapper border border-slate-200 rounded-xl overflow-hidden">
+                      <canvas id="canvas-24" class="math-canvas"></canvas>
+                    </div>
+                  </div>
+                  <div class="space-y-4 bg-slate-50 p-4 rounded-xl border border-slate-200">
+                    <div>
+                      <label class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-1.5">Select Function Pair</label>
+                      <select id="v24-preset" class="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm font-medium">
+                        <option value="lin">Linear: f(x) = 2x − 3</option>
+                        <option value="quad">Quadratic: f(x) = x² + 1 (x ≥ 0)</option>
+                        <option value="sqrt">Square Root: f(x) = √(x + 3) (x ≥ −3)</option>
+                        <option value="rat">Reciprocal: f(x) = 2 / (x − 1) (x > 1)</option>
+                      </select>
+                    </div>
+
+                    <div>
+                      <div class="flex justify-between text-xs font-bold text-slate-600 mb-1">
+                        <span>Move Point $P(a, f(a))$</span>
+                        <span id="v24-a-val" class="font-mono text-indigo-700">2</span>
+                      </div>
+                      <input type="range" id="v24-a" min="-2" max="4" step="0.1" value="2" class="w-full accent-indigo-600" />
+                    </div>
+
+                    <div id="v24-legend" class="p-3 rounded-lg bg-white border border-slate-200 text-xs space-y-2"></div>
+                  </div>
+                </div>
+              </section>
+
+              ${workedExampleHTML(
+                '24',
+                'Intersection of $y = f(x)$ and $y = f^{-1}(x)$',
+                'The function $f$ is defined by $f(x) = x^2 - 2$ for $x \\ge 0$. Find the coordinates of the point of intersection of the graphs $y = f(x)$ and $y = f^{-1}(x)$.',
+                [
+                  'Since $f$ is strictly increasing for $x \\ge 0$, the graphs of $y = f(x)$ and $y = f^{-1}(x)$ intersect on the line of reflection $y = x$.',
+                  'Solve $f(x) = x$: $$x^2 - 2 = x \\implies x^2 - x - 2 = 0$$',
+                  'Factorise: $$(x - 2)(x + 1) = 0 \\implies x = 2 \\text{ or } x = -1$$',
+                  'Since the domain is $x \\ge 0$, we reject $x = -1$. When $x = 2$, $y = 2$, so the point of intersection is <strong>$(2, 2)$</strong>.'
+                ]
+              )}
+            </div>
+          `;
+        },
+        init() {
+          const graph = new GraphCanvas('canvas-24', { xMin: -6, xMax: 6, yMin: -5, yMax: 5 });
+          const presetSel = document.getElementById('v24-preset');
+          const aSlider = document.getElementById('v24-a');
+
+          const presets = {
+            lin: {
+              f: x => 2 * x - 3, finv: x => (x + 3) / 2,
+              fDom: [-6, 6], finvDom: [-6, 6], aRange: [-1, 3.5],
+              fTex: 'f(x) = 2x - 3', finvTex: 'f^{-1}(x) = \\frac{x + 3}{2}'
+            },
+            quad: {
+              f: x => x * x + 1, finv: x => Math.sqrt(x - 1),
+              fDom: [0, 6], finvDom: [1, 6], aRange: [0, 2.2],
+              fTex: 'f(x) = x^2 + 1 \\; (x \\ge 0)', finvTex: 'f^{-1}(x) = \\sqrt{x - 1} \\; (x \\ge 1)'
+            },
+            sqrt: {
+              f: x => Math.sqrt(x + 3), finv: x => x * x - 3,
+              fDom: [-3, 6], finvDom: [0, 6], aRange: [-3, 4],
+              fTex: 'f(x) = \\sqrt{x + 3} \\; (x \\ge -3)', finvTex: 'f^{-1}(x) = x^2 - 3 \\; (x \\ge 0)'
+            },
+            rat: {
+              f: x => 2 / (x - 1), finv: x => (2 / x) + 1,
+              fDom: [1.3, 6], finvDom: [0.3, 6], aRange: [1.5, 4.5],
+              fTex: 'f(x) = \\frac{2}{x - 1} \\; (x > 1)', finvTex: 'f^{-1}(x) = \\frac{2}{x} + 1 \\; (x > 0)'
+            }
+          };
+
+          function syncRange() {
+            const p = presets[presetSel.value];
+            aSlider.min = p.aRange[0];
+            aSlider.max = p.aRange[1];
+            aSlider.value = (p.aRange[0] + p.aRange[1]) / 2;
+            draw();
+          }
+
+          function draw() {
+            graph.resize();
+            graph.clear();
+            graph.drawGrid();
+
+            const p = presets[presetSel.value];
+            const a = parseFloat(aSlider.value);
+            const b = p.f(a);
+            document.getElementById('v24-a-val').textContent = fmt(a);
+
+            graph.drawLine(-10, -10, 10, 10, '#94a3b8', 1.8, true);
+
+            graph.plotFunction(p.f, '#4f46e5', 2.8, false, p.fDom[0], p.fDom[1]);
+            graph.plotFunction(p.finv, '#059669', 2.8, false, p.finvDom[0], p.finvDom[1]);
+
+            graph.drawLine(a, b, b, a, '#f59e0b', 1.8, true);
+            graph.drawPoint((a + b) / 2, (a + b) / 2, '#f59e0b', '', 3.5);
+            graph.drawPoint(a, b, '#4f46e5', `P(${fmt(a,1)}, ${fmt(b,1)})`, 6);
+            graph.drawPoint(b, a, '#059669', `P'(${fmt(b,1)}, ${fmt(a,1)})`, 6);
+
+            const leg = document.getElementById('v24-legend');
+            leg.innerHTML = `
+              <div class="flex items-center gap-2"><span class="w-3 h-3 rounded-full bg-indigo-600"></span><span>$${p.fTex}$</span></div>
+              <div class="flex items-center gap-2"><span class="w-3 h-3 rounded-full bg-emerald-600"></span><span>$${p.finvTex}$</span></div>
+              <div class="flex items-center gap-2"><span class="w-3 h-0.5 bg-slate-400"></span><span>Line of reflection $y = x$</span></div>
+              <div class="pt-2 border-t border-slate-100 text-slate-700">
+                Point $P(${fmt(a,2)}, ${fmt(b,2)})$ reflects across $y = x$ to $P'(${fmt(b,2)}, ${fmt(a,2)})$.
+              </div>
+            `;
+            renderMath(leg);
+          }
+
+          presetSel.addEventListener('change', syncRange);
+          aSlider.addEventListener('input', draw);
+          activeRedrawFn = draw;
+          syncRange();
+        }
+      },
+
+      // -----------------------------------------------------------------------
+      // 2.5 TRANSFORMATIONS OF FUNCTIONS
+      // -----------------------------------------------------------------------
+      '2.5': {
+        render() {
+          return `
+            <div class="space-y-6">
+              <header class="bg-white rounded-2xl border border-slate-200 p-6 shadow-xs">
+                <span class="text-xs font-bold uppercase tracking-wider text-indigo-600">Chapter 2 • Functions</span>
+                <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 mt-1">2.5 Transformations of Functions</h2>
+                <div class="grid sm:grid-cols-3 gap-3 mt-4 text-xs sm:text-sm">
+                  <div class="p-3.5 rounded-xl bg-indigo-50/70 border border-indigo-100">
+                    <p class="font-bold text-indigo-900 mb-1">Translations</p>
+                    <p>$y = f(x) + a$: vector $\\binom{0}{a}$<br/>$y = f(x + a)$: vector $\\binom{-a}{0}$</p>
+                  </div>
+                  <div class="p-3.5 rounded-xl bg-emerald-50/70 border border-emerald-100">
+                    <p class="font-bold text-emerald-900 mb-1">Reflections</p>
+                    <p>$y = -f(x)$: in the $x$-axis<br/>$y = f(-x)$: in the $y$-axis</p>
+                  </div>
+                  <div class="p-3.5 rounded-xl bg-amber-50/70 border border-amber-100">
+                    <p class="font-bold text-amber-900 mb-1">Stretches</p>
+                    <p>$y = a\\,f(x)$: $\\parallel y$-axis, factor $a$<br/>$y = f(ax)$: $\\parallel x$-axis, factor $\\frac{1}{a}$</p>
+                  </div>
+                </div>
+              </header>
+
+              <section class="bg-white rounded-2xl border border-slate-200 p-5 shadow-xs space-y-4">
+                <div class="flex flex-wrap items-center justify-between gap-3">
+                  <div class="flex gap-2">
+                    <button id="v25-tab-single" class="px-3.5 py-1.5 rounded-lg text-sm font-semibold bg-indigo-600 text-white">Single Transformation Lab</button>
+                    <button id="v25-tab-combo" class="px-3.5 py-1.5 rounded-lg text-sm font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200">Combined Order Comparator</button>
+                  </div>
+                  <select id="v25-base" class="rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-sm font-medium">
+                    <option value="x2">f(x) = x²</option>
+                    <option value="sqrt">f(x) = √x</option>
+                    <option value="asym">Asymmetric Curve: f(x) = (x − 1)² − 1</option>
+                  </select>
+                </div>
+
+                <div class="grid lg:grid-cols-3 gap-5">
+                  <div class="lg:col-span-2">
+                    <div class="canvas-wrapper border border-slate-200 rounded-xl overflow-hidden">
+                      <canvas id="canvas-25" class="math-canvas"></canvas>
+                    </div>
+                  </div>
+
+                  <!-- Single Mode Controls -->
+                  <div id="v25-panel-single" class="space-y-3 bg-slate-50 p-4 rounded-xl border border-slate-200 text-xs">
+                    <div>
+                      <label class="block font-bold text-slate-700 mb-1">Transformation Type</label>
+                      <select id="v25-type" class="w-full rounded-lg border border-slate-300 bg-white px-2.5 py-1.5 text-xs font-semibold">
+                        <option value="ty">Vertical Translation: y = f(x) + a</option>
+                        <option value="tx">Horizontal Translation: y = f(x + a)</option>
+                        <option value="rx">Reflection in x-axis: y = −f(x)</option>
+                        <option value="ry">Reflection in y-axis: y = f(−x)</option>
+                        <option value="sy">Vertical Stretch: y = a·f(x)</option>
+                        <option value="sx">Horizontal Stretch: y = f(ax)</option>
+                      </select>
+                    </div>
+                    <div id="v25-param-wrap">
+                      <div class="flex justify-between font-bold text-slate-700"><span>Parameter $a$</span><span id="v25-a-v" class="font-mono text-indigo-700">2</span></div>
+                      <input type="range" id="v25-a" min="-3" max="3" step="0.5" value="2" class="w-full accent-indigo-600" />
+                    </div>
+                    <div id="v25-eq-single" class="p-3 rounded-lg bg-white border border-slate-200 space-y-1.5"></div>
+                  </div>
+
+                  <!-- Combo Mode Controls -->
+                  <div id="v25-panel-combo" class="hidden space-y-3 bg-slate-50 p-4 rounded-xl border border-slate-200 text-xs">
+                    <p class="text-slate-600 leading-relaxed">Compare the effect of <strong>transformation order</strong> on $y = f(x)$ using vertical translation $+k$ and vertical stretch $\\times s$:</p>
+                    <div>
+                      <div class="flex justify-between font-bold text-slate-700"><span>Vertical Translation $k$</span><span id="v25-ck-v" class="font-mono">2</span></div>
+                      <input type="range" id="v25-ck" min="-3" max="3" step="0.5" value="2" class="w-full accent-indigo-600" />
+                    </div>
+                    <div>
+                      <div class="flex justify-between font-bold text-slate-700"><span>Vertical Stretch Factor $s$</span><span id="v25-cs-v" class="font-mono">2</span></div>
+                      <input type="range" id="v25-cs" min="0.5" max="3" step="0.5" value="2" class="w-full accent-emerald-600" />
+                    </div>
+                    <div id="v25-eq-combo" class="p-3 rounded-lg bg-white border border-slate-200 space-y-2"></div>
+                  </div>
+                </div>
+              </section>
+
+              ${workedExampleHTML(
+                '25',
+                'Describing a Sequence of Transformations',
+                'Describe fully a sequence of two transformations that maps the graph of $y = x^2$ onto the graph of $y = 3(x - 2)^2 - 1$.',
+                [
+                  'Start with the base curve $y = x^2$.',
+                  '<strong>Transformation 1:</strong> A translation by the column vector $\\binom{2}{0}$ maps $y = x^2$ to $y = (x - 2)^2$.',
+                  '<strong>Transformation 2:</strong> A stretch parallel to the $y$-axis with scale factor $3$ maps $y = (x - 2)^2$ to $y = 3(x - 2)^2$, followed by a translation by $\\binom{0}{-1}$ to give $y = 3(x - 2)^2 - 1$.',
+                  '<em>Exam Tip:</em> If the vertical translation $\\binom{0}{-1}$ is applied <strong>before</strong> the vertical stretch of factor $3$, the equation becomes $y = 3((x - 2)^2 - 1) = 3(x - 2)^2 - 3$, which is incorrect.'
+                ]
+              )}
+            </div>
+          `;
+        },
+        init() {
+          const graph = new GraphCanvas('canvas-25', { xMin: -6, xMax: 6, yMin: -5, yMax: 5 });
+          let mode = 'single';
+          const baseSel = document.getElementById('v25-base');
+          const typeSel = document.getElementById('v25-type');
+          const aSlider = document.getElementById('v25-a');
+          const tabSingle = document.getElementById('v25-tab-single');
+          const tabCombo = document.getElementById('v25-tab-combo');
+          const panelSingle = document.getElementById('v25-panel-single');
+          const panelCombo = document.getElementById('v25-panel-combo');
+
+          const baseFns = {
+            x2: { fn: x => x * x, pt: [2, 4] },
+            sqrt: { fn: x => (x >= 0 ? Math.sqrt(x) : NaN), pt: [4, 2] },
+            asym: { fn: x => (x - 1) * (x - 1) - 1, pt: [2, 0] }
+          };
+
+          function syncParamRange() {
+            const t = typeSel.value;
+            const wrap = document.getElementById('v25-param-wrap');
+            if (t === 'rx' || t === 'ry') {
+              wrap.classList.add('hidden');
+            } else {
+              wrap.classList.remove('hidden');
+              if (t === 'sy' || t === 'sx') {
+                aSlider.min = 0.5;
+                aSlider.max = 3;
+                if (parseFloat(aSlider.value) <= 0) aSlider.value = 2;
+              } else {
+                aSlider.min = -3;
+                aSlider.max = 3;
+              }
+            }
+            draw();
+          }
+
+          function draw() {
+            graph.resize();
+            graph.clear();
+            graph.drawGrid();
+
+            const baseObj = baseFns[baseSel.value];
+            const f = baseObj.fn;
+            const [p0x, p0y] = baseObj.pt;
+
+            // Original curve dashed grey
+            graph.plotFunction(f, '#94a3b8', 2, true);
+
+            if (mode === 'single') {
+              const t = typeSel.value;
+              const a = parseFloat(aSlider.value);
+              document.getElementById('v25-a-v').textContent = fmt(a);
+
+              let g = f;
+              let p1x = p0x, p1y = p0y;
+              let eqTex = '';
+              let desc = '';
+
+              if (t === 'ty') {
+                g = x => f(x) + a;
+                p1x = p0x; p1y = p0y + a;
+                eqTex = `y = f(x) ${signed(a)}`;
+                desc = `Translation by vector $\\binom{0}{${fmt(a)}}$`;
+              } else if (t === 'tx') {
+                g = x => f(x + a);
+                p1x = p0x - a; p1y = p0y;
+                eqTex = `y = f(x ${signed(a)})`;
+                desc = `Translation by vector $\\binom{${fmt(-a)}}{0}$`;
+              } else if (t === 'rx') {
+                g = x => -f(x);
+                p1x = p0x; p1y = -p0y;
+                eqTex = `y = -f(x)`;
+                desc = `Reflection in the $x$-axis`;
+              } else if (t === 'ry') {
+                g = x => f(-x);
+                p1x = -p0x; p1y = p0y;
+                eqTex = `y = f(-x)`;
+                desc = `Reflection in the $y$-axis`;
+              } else if (t === 'sy') {
+                g = x => a * f(x);
+                p1x = p0x; p1y = a * p0y;
+                eqTex = `y = ${fmt(a)}f(x)`;
+                desc = `Stretch $\\parallel y$-axis, scale factor $${fmt(a)}$`;
+              } else if (t === 'sx') {
+                g = x => f(a * x);
+                p1x = p0x / a; p1y = p0y;
+                eqTex = `y = f(${fmt(a)}x)`;
+                desc = `Stretch $\\parallel x$-axis, scale factor $\\frac{1}{${fmt(a)}} = ${fmt(1 / a, 2)}$`;
+              }
+
+              graph.plotFunction(g, '#4f46e5', 2.8);
+              graph.drawPoint(p0x, p0y, '#64748b', `P(${fmt(p0x)}, ${fmt(p0y)})`, 4.5);
+              graph.drawPoint(p1x, p1y, '#4f46e5', `P'(${fmt(p1x,1)}, ${fmt(p1y,1)})`, 5.5);
+
+              const eq = document.getElementById('v25-eq-single');
+              eq.innerHTML = `
+                <p class="font-bold text-indigo-700">Transformed: $${eqTex}$</p>
+                <p class="text-slate-700">${desc}</p>
+                <p class="text-slate-600 pt-1 border-t border-slate-100">Point mapping: $P(${fmt(p0x)}, ${fmt(p0y)}) \\mapsto P'(${fmt(p1x,2)}, ${fmt(p1y,2)})$</p>
+              `;
+              renderMath(eq);
+            } else {
+              const k = parseFloat(document.getElementById('v25-ck').value);
+              const s = parseFloat(document.getElementById('v25-cs').value);
+              document.getElementById('v25-ck-v').textContent = fmt(k);
+              document.getElementById('v25-cs-v').textContent = fmt(s);
+
+              const fnA = x => s * (f(x) + k);
+              const fnB = x => s * f(x) + k;
+
+              graph.plotFunction(fnA, '#4f46e5', 2.8);
+              graph.plotFunction(fnB, '#059669', 2.8);
+
+              graph.drawPoint(p0x, p0y, '#64748b', `P(${fmt(p0x)}, ${fmt(p0y)})`, 4.5);
+              graph.drawPoint(p0x, fnA(p0x), '#4f46e5', `A'(${fmt(p0x)}, ${fmt(fnA(p0x))})`, 5.5);
+              graph.drawPoint(p0x, fnB(p0x), '#059669', `B'(${fmt(p0x)}, ${fmt(fnB(p0x))})`, 5.5);
+
+              const eq = document.getElementById('v25-eq-combo');
+              eq.innerHTML = `
+                <div class="text-indigo-700"><strong>Order A (Translate $+k$ $\\to$ Stretch $\\times s$):</strong><br/>$y = ${fmt(s)}(f(x) ${signed(k)}) = ${fmt(s)}f(x) ${signed(s * k)}$<br/>$P \\mapsto A'(${fmt(p0x)}, ${fmt(fnA(p0x))})$</div>
+                <div class="text-emerald-700 pt-1 border-t border-slate-100"><strong>Order B (Stretch $\\times s$ $\\to$ Translate $+k$):</strong><br/>$y = ${fmt(s)}f(x) ${signed(k)}$<br/>$P \\mapsto B'(${fmt(p0x)}, ${fmt(fnB(p0x))})$</div>
+              `;
+              renderMath(eq);
+            }
+          }
+
+          tabSingle.addEventListener('click', () => {
+            mode = 'single';
+            tabSingle.className = 'px-3.5 py-1.5 rounded-lg text-sm font-semibold bg-indigo-600 text-white';
+            tabCombo.className = 'px-3.5 py-1.5 rounded-lg text-sm font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200';
+            panelSingle.classList.remove('hidden');
+            panelCombo.classList.add('hidden');
+            draw();
+          });
+
+          tabCombo.addEventListener('click', () => {
+            mode = 'combo';
+            tabCombo.className = 'px-3.5 py-1.5 rounded-lg text-sm font-semibold bg-indigo-600 text-white';
+            tabSingle.className = 'px-3.5 py-1.5 rounded-lg text-sm font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200';
+            panelCombo.classList.remove('hidden');
+            panelSingle.classList.add('hidden');
+            draw();
+          });
+
+          typeSel.addEventListener('change', syncParamRange);
+          ['v25-base', 'v25-a', 'v25-ck', 'v25-cs'].forEach(id => {
+            document.getElementById(id).addEventListener('input', draw);
+          });
+          activeRedrawFn = draw;
+          syncParamRange();
+        }
+      },
+
+      // -----------------------------------------------------------------------
+      // 3.1 LENGTH OF A LINE SEGMENT & MIDPOINT
+      // -----------------------------------------------------------------------
+      '3.1': {
+        render() {
+          return `
+            <div class="space-y-6">
+              <header class="bg-white rounded-2xl border border-slate-200 p-6 shadow-xs">
+                <span class="text-xs font-bold uppercase tracking-wider text-emerald-600">Chapter 3 • Coordinate Geometry</span>
+                <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 mt-1">3.1 Length of a Line Segment & Midpoint</h2>
+                <div class="grid sm:grid-cols-2 gap-3 mt-4 text-sm">
+                  <div class="p-4 rounded-xl bg-indigo-50/70 border border-indigo-100">
+                    <p class="font-bold text-indigo-900 mb-1">Length of a Line Segment (Distance Formula)</p>
+                    <p>$$AB = \\sqrt{(x_2 - x_1)^2 + (y_2 - y_1)^2}$$</p>
+                  </div>
+                  <div class="p-4 rounded-xl bg-emerald-50/70 border border-emerald-100">
+                    <p class="font-bold text-emerald-900 mb-1">Midpoint Formula</p>
+                    <p>$$M = \\left(\\frac{x_1 + x_2}{2},\\; \\frac{y_1 + y_2}{2}\\right)$$</p>
+                  </div>
+                </div>
+              </header>
+
+              <section class="bg-white rounded-2xl border border-slate-200 p-5 shadow-xs space-y-4">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                  <h3 class="font-bold text-slate-900 text-lg">Interactive Cartesian Plane (Drag Points A & B!)</h3>
+                  <span class="text-xs font-medium px-2.5 py-1 rounded-full bg-indigo-50 text-indigo-700 border border-indigo-200">Click & drag A or B directly on the grid</span>
+                </div>
+
+                <div class="grid lg:grid-cols-3 gap-5">
+                  <div class="lg:col-span-2">
+                    <div class="canvas-wrapper border border-slate-200 rounded-xl overflow-hidden cursor-grab active:cursor-grabbing">
+                      <canvas id="canvas-31" class="math-canvas"></canvas>
+                    </div>
+                  </div>
+                  <div class="space-y-4 bg-slate-50 p-4 rounded-xl border border-slate-200">
+                    <div class="grid grid-cols-2 gap-2">
+                      <div>
+                        <label class="text-xs font-bold text-indigo-700">$x_1$ (Point A)</label>
+                        <input type="number" id="v31-x1" value="-3" step="0.5" class="w-full mt-1 rounded-lg border border-slate-300 px-2.5 py-1.5 text-sm font-mono bg-white" />
+                      </div>
+                      <div>
+                        <label class="text-xs font-bold text-indigo-700">$y_1$ (Point A)</label>
+                        <input type="number" id="v31-y1" value="-1" step="0.5" class="w-full mt-1 rounded-lg border border-slate-300 px-2.5 py-1.5 text-sm font-mono bg-white" />
+                      </div>
+                      <div>
+                        <label class="text-xs font-bold text-emerald-700">$x_2$ (Point B)</label>
+                        <input type="number" id="v31-x2" value="3" step="0.5" class="w-full mt-1 rounded-lg border border-slate-300 px-2.5 py-1.5 text-sm font-mono bg-white" />
+                      </div>
+                      <div>
+                        <label class="text-xs font-bold text-emerald-700">$y_2$ (Point B)</label>
+                        <input type="number" id="v31-y2" value="3" step="0.5" class="w-full mt-1 rounded-lg border border-slate-300 px-2.5 py-1.5 text-sm font-mono bg-white" />
+                      </div>
+                    </div>
+                    <div id="v31-calc" class="p-3.5 rounded-xl bg-white border border-slate-200 text-xs sm:text-sm space-y-2"></div>
+                  </div>
+                </div>
+              </section>
+
+              ${workedExampleHTML(
+                '31',
+                'Finding an Endpoint Given the Midpoint and Length',
+                'The point $M(2, -1)$ is the midpoint of the line segment $AB$. Given that $A$ has coordinates $(-3, 4)$, find the coordinates of $B$ and the exact length of $AB$.',
+                [
+                  'Apply the midpoint formula: $$\\left(\\frac{-3 + x_2}{2},\\; \\frac{4 + y_2}{2}\\right) = (2, -1)$$',
+                  'Solve for $x_2$: $\\frac{-3 + x_2}{2} = 2 \\implies -3 + x_2 = 4 \\implies x_2 = 7$.',
+                  'Solve for $y_2$: $\\frac{4 + y_2}{2} = -1 \\implies 4 + y_2 = -2 \\implies y_2 = -6$. Thus $B(7, -6)$.',
+                  'Calculate the exact length: $$AB = \\sqrt{(7 - (-3))^2 + (-6 - 4)^2} = \\sqrt{10^2 + (-10)^2} = \\sqrt{200} = 10\\sqrt{2}$$'
+                ]
+              )}
+            </div>
+          `;
+        },
+        init() {
+          const graph = new GraphCanvas('canvas-31', { xMin: -7, xMax: 7, yMin: -5, yMax: 5 });
+          const state = { x1: -3, y1: -1, x2: 3, y2: 3, dragging: null };
+
+          const inputs = {
+            x1: document.getElementById('v31-x1'),
+            y1: document.getElementById('v31-y1'),
+            x2: document.getElementById('v31-x2'),
+            y2: document.getElementById('v31-y2')
+          };
+
+          function draw() {
+            graph.resize();
+            graph.clear();
+            graph.drawGrid();
+
+            const { x1, y1, x2, y2 } = state;
+            const mx = (x1 + x2) / 2;
+            const my = (y1 + y2) / 2;
+            const dx = x2 - x1;
+            const dy = y2 - y1;
+            const distSq = dx * dx + dy * dy;
+            const dist = Math.sqrt(distSq);
+
+            graph.drawLine(x1, y1, x2, y1, '#94a3b8', 1.5, true);
+            graph.drawLine(x2, y1, x2, y2, '#94a3b8', 1.5, true);
+            graph.drawLine(x1, y1, x2, y2, '#4f46e5', 3);
+
+            graph.drawPoint(x1, y1, '#4f46e5', `A(${fmt(x1)}, ${fmt(y1)})`, 7);
+            graph.drawPoint(x2, y2, '#059669', `B(${fmt(x2)}, ${fmt(y2)})`, 7);
+            graph.drawPoint(mx, my, '#f59e0b', `M(${fmt(mx)}, ${fmt(my)})`, 5.5);
+
+            const exactSurd = formatExactSurd(distSq);
+            const calcEl = document.getElementById('v31-calc');
+            calcEl.innerHTML = `
+              <p><strong>Components:</strong> $\\Delta x = ${fmt(dx)}$, $\\Delta y = ${fmt(dy)}$</p>
+              <p><strong>Length $AB$:</strong><br/>$$AB = \\sqrt{(${fmt(dx)})^2 + (${fmt(dy)})^2} = ${exactSurd} \\approx ${fmt(dist, 3)}$$</p>
+              <p><strong>Midpoint $M$:</strong><br/>$$M = \\left(${fmt(mx)},\\; ${fmt(my)}\\right)$$</p>
+            `;
+            renderMath(calcEl);
+          }
+
+          function getPointerPos(e) {
+            const rect = graph.canvas.getBoundingClientRect();
+            const clientX = e.touches ? e.touches[0].clientX : e.clientX;
+            const clientY = e.touches ? e.touches[0].clientY : e.clientY;
+            return { px: clientX - rect.left, py: clientY - rect.top };
+          }
+
+          function onDown(e) {
+            const { px, py } = getPointerPos(e);
+            const dA = Math.hypot(px - graph.toPxX(state.x1), py - graph.toPxY(state.y1));
+            const dB = Math.hypot(px - graph.toPxX(state.x2), py - graph.toPxY(state.y2));
+            if (dA < 22) state.dragging = 'A';
+            else if (dB < 22) state.dragging = 'B';
+          }
+
+          function onMove(e) {
+            if (!state.dragging) return;
+            e.preventDefault();
+            const { px, py } = getPointerPos(e);
+            const mx = Math.round(graph.toMathX(px) * 2) / 2;
+            const my = Math.round(graph.toMathY(py) * 2) / 2;
+            if (state.dragging === 'A') {
+              state.x1 = mx; state.y1 = my;
+              inputs.x1.value = mx; inputs.y1.value = my;
+            } else {
+              state.x2 = mx; state.y2 = my;
+              inputs.x2.value = mx; inputs.y2.value = my;
+            }
+            draw();
+          }
+
+          function onUp() { state.dragging = null; }
+
+          const cv = graph.canvas;
+          cv.addEventListener('mousedown', onDown);
+          window.addEventListener('mousemove', onMove);
+          window.addEventListener('mouseup', onUp);
+          cv.addEventListener('touchstart', onDown, { passive: false });
+          window.addEventListener('touchmove', onMove, { passive: false });
+          window.addEventListener('touchend', onUp);
+
+          Object.keys(inputs).forEach(k => {
+            inputs[k].addEventListener('input', () => {
+              state[k] = parseFloat(inputs[k].value) || 0;
+              draw();
+            });
+          });
+
+          activeRedrawFn = draw;
+          draw();
+        }
+      },
+
+      // -----------------------------------------------------------------------
+      // 3.2 PARALLEL & PERPENDICULAR LINES
+      // -----------------------------------------------------------------------
+      '3.2': {
+        render() {
+          return `
+            <div class="space-y-6">
+              <header class="bg-white rounded-2xl border border-slate-200 p-6 shadow-xs">
+                <span class="text-xs font-bold uppercase tracking-wider text-emerald-600">Chapter 3 • Coordinate Geometry</span>
+                <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 mt-1">3.2 Parallel & Perpendicular Lines</h2>
+                <div class="grid sm:grid-cols-3 gap-3 mt-4 text-sm">
+                  <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200">
+                    <p class="font-bold text-slate-800 mb-1">Gradient Formula</p>
+                    <p>$m = \\frac{y_2 - y_1}{x_2 - x_1}$</p>
+                  </div>
+                  <div class="p-3.5 rounded-xl bg-indigo-50/70 border border-indigo-100">
+                    <p class="font-bold text-indigo-900 mb-1">Parallel Lines</p>
+                    <p>$m_1 = m_2$</p>
+                  </div>
+                  <div class="p-3.5 rounded-xl bg-emerald-50/70 border border-emerald-100">
+                    <p class="font-bold text-emerald-900 mb-1">Perpendicular Lines</p>
+                    <p>$m_1 \\times m_2 = -1$</p>
+                  </div>
+                </div>
+              </header>
+
+              <section class="bg-white rounded-2xl border border-slate-200 p-5 shadow-xs space-y-4">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                  <h3 class="font-bold text-slate-900 text-lg">Parallel & Perpendicular Gradient Explorer</h3>
+                  <div class="flex gap-2">
+                    <button id="v32-btn-par" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-indigo-600 text-white hover:bg-indigo-700 transition">Snap Parallel ($m_1 = m_2$)</button>
+                    <button id="v32-btn-perp" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-emerald-600 text-white hover:bg-emerald-700 transition">Snap Perpendicular ($90^\\circ$)</button>
+                  </div>
+                </div>
+
+                <div class="grid lg:grid-cols-3 gap-5">
+                  <div class="lg:col-span-2">
+                    <div class="canvas-wrapper border border-slate-200 rounded-xl overflow-hidden">
+                      <canvas id="canvas-32" class="math-canvas"></canvas>
+                    </div>
+                  </div>
+                  <div class="space-y-3 bg-slate-50 p-4 rounded-xl border border-slate-200 text-xs">
+                    <div class="p-3 rounded-lg bg-white border border-indigo-200 space-y-2">
+                      <p class="font-bold text-indigo-700">Line 1: $y = m_1 x + c_1$</p>
+                      <div>
+                        <div class="flex justify-between"><span>Gradient $m_1$</span><span id="v32-m1-v" class="font-mono font-bold">2</span></div>
+                        <input type="range" id="v32-m1" min="-4" max="4" step="0.25" value="2" class="w-full accent-indigo-600" />
+                      </div>
+                      <div>
+                        <div class="flex justify-between"><span>y-intercept $c_1$</span><span id="v32-c1-v" class="font-mono font-bold">1</span></div>
+                        <input type="range" id="v32-c1" min="-4" max="4" step="0.5" value="1" class="w-full accent-indigo-600" />
+                      </div>
+                    </div>
+
+                    <div class="p-3 rounded-lg bg-white border border-emerald-200 space-y-2">
+                      <p class="font-bold text-emerald-700">Line 2: $y = m_2 x + c_2$</p>
+                      <div>
+                        <div class="flex justify-between"><span>Gradient $m_2$</span><span id="v32-m2-v" class="font-mono font-bold">-0.5</span></div>
+                        <input type="range" id="v32-m2" min="-4" max="4" step="0.25" value="-0.5" class="w-full accent-emerald-600" />
+                      </div>
+                      <div>
+                        <div class="flex justify-between"><span>y-intercept $c_2$</span><span id="v32-c2-v" class="font-mono font-bold">-1</span></div>
+                        <input type="range" id="v32-c2" min="-4" max="4" step="0.5" value="-1" class="w-full accent-emerald-600" />
+                      </div>
+                    </div>
+
+                    <div id="v32-status" class="p-3 rounded-lg bg-white border border-slate-200 space-y-1"></div>
+                  </div>
+                </div>
+              </section>
+
+              ${workedExampleHTML(
+                '32',
+                'Finding the Perpendicular Bisector of a Line Segment',
+                'Points $A(1, 2)$ and $B(5, 10)$ lie on the coordinate plane. Find the equation of the perpendicular bisector of $AB$.',
+                [
+                  'Find the midpoint $M$ of $AB$: $$M = \\left(\\frac{1 + 5}{2},\\; \\frac{2 + 10}{2}\\right) = (3, 6)$$',
+                  'Find the gradient of $AB$: $$m_{AB} = \\frac{10 - 2}{5 - 1} = \\frac{8}{4} = 2$$',
+                  'The gradient of the perpendicular bisector is $m_{\\perp} = -\\frac{1}{2}$.',
+                  'Use $y - y_1 = m(x - x_1)$ with $M(3, 6)$: $$y - 6 = -\\frac{1}{2}(x - 3) \\implies 2y - 12 = -x + 3 \\implies x + 2y = 15$$'
+                ]
+              )}
+            </div>
+          `;
+        },
+        init() {
+          const graph = new GraphCanvas('canvas-32', { xMin: -7, xMax: 7, yMin: -5, yMax: 5 });
+          const m1El = document.getElementById('v32-m1');
+          const c1El = document.getElementById('v32-c1');
+          const m2El = document.getElementById('v32-m2');
+          const c2El = document.getElementById('v32-c2');
+
+          function draw() {
+            graph.resize();
+            graph.clear();
+            graph.drawGrid();
+
+            const m1 = parseFloat(m1El.value);
+            const c1 = parseFloat(c1El.value);
+            const m2 = parseFloat(m2El.value);
+            const c2 = parseFloat(c2El.value);
+
+            document.getElementById('v32-m1-v').textContent = fmt(m1);
+            document.getElementById('v32-c1-v').textContent = fmt(c1);
+            document.getElementById('v32-m2-v').textContent = fmt(m2);
+            document.getElementById('v32-c2-v').textContent = fmt(c2);
+
+            graph.plotFunction(x => m1 * x + c1, '#4f46e5', 2.8);
+            graph.plotFunction(x => m2 * x + c2, '#059669', 2.8);
+
+            const prod = m1 * m2;
+            const isParallel = Math.abs(m1 - m2) < 1e-6;
+            const isPerp = Math.abs(prod + 1) < 1e-4;
+
+            let interHTML = 'None (Parallel lines)';
+            if (!isParallel) {
+              const ix = (c2 - c1) / (m1 - m2);
+              const iy = m1 * ix + c1;
+              graph.drawPoint(ix, iy, '#e11d48', `(${fmt(ix,1)}, ${fmt(iy,1)})`, 5.5);
+              interHTML = `$(${fmt(ix,2)},\\; ${fmt(iy,2)})$`;
+
+              if (isPerp) {
+                const ctx = graph.ctx;
+                const px = graph.toPxX(ix), py = graph.toPxY(iy);
+                const ang1 = Math.atan(-m1);
+                const s = 14;
+                const ux = Math.cos(ang1) * s, uy = Math.sin(ang1) * s;
+                const vx = -uy, vy = ux;
+                ctx.save();
+                ctx.strokeStyle = '#e11d48';
+                ctx.lineWidth = 1.8;
+                ctx.beginPath();
+                ctx.moveTo(px + ux, py + uy);
+                ctx.lineTo(px + ux + vx, py + uy + vy);
+                ctx.lineTo(px + vx, py + vy);
+                ctx.stroke();
+                ctx.restore();
+              }
+            }
+
+            const statusBadge = isParallel
+              ? '<span class="px-2 py-0.5 rounded-full bg-indigo-100 text-indigo-800 font-bold">Parallel ($m_1 = m_2$)</span>'
+              : isPerp
+                ? '<span class="px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 font-bold">Perpendicular (90°)</span>'
+                : '<span class="px-2 py-0.5 rounded-full bg-slate-100 text-slate-700 font-bold">Intersecting</span>';
+
+            const st = document.getElementById('v32-status');
+            st.innerHTML = `
+              <div class="flex items-center justify-between"><span>Relationship:</span>${statusBadge}</div>
+              <div>Product $m_1 \\times m_2 = ${fmt(prod, 3)}$</div>
+              <div>Intersection: ${interHTML}</div>
+            `;
+            renderMath(st);
+          }
+
+          document.getElementById('v32-btn-par').addEventListener('click', () => {
+            m2El.value = m1El.value;
+            draw();
+          });
+
+          document.getElementById('v32-btn-perp').addEventListener('click', () => {
+            let m1 = parseFloat(m1El.value);
+            if (Math.abs(m1) < 0.25) { m1 = 1; m1El.value = 1; }
+            const target = -1 / m1;
+            m2El.value = Math.max(-4, Math.min(4, target));
+            draw();
+          });
+
+          [m1El, c1El, m2El, c2El].forEach(el => el.addEventListener('input', draw));
+          activeRedrawFn = draw;
+          draw();
+        }
+      },
+
+      // -----------------------------------------------------------------------
+      // 3.3 EQUATIONS OF STRAIGHT LINES
+      // -----------------------------------------------------------------------
+      '3.3': {
+        render() {
+          return `
+            <div class="space-y-6">
+              <header class="bg-white rounded-2xl border border-slate-200 p-6 shadow-xs">
+                <span class="text-xs font-bold uppercase tracking-wider text-emerald-600">Chapter 3 • Coordinate Geometry</span>
+                <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 mt-1">3.3 Equations of Straight Lines</h2>
+                <div class="grid sm:grid-cols-3 gap-3 mt-4 text-sm">
+                  <div class="p-3.5 rounded-xl bg-indigo-50/70 border border-indigo-100">
+                    <p class="font-bold text-indigo-900">Gradient-Intercept Form</p>
+                    <p class="mt-1">$y = mx + c$</p>
+                  </div>
+                  <div class="p-3.5 rounded-xl bg-emerald-50/70 border border-emerald-100">
+                    <p class="font-bold text-emerald-900">Point-Gradient Form</p>
+                    <p class="mt-1">$y - y_1 = m(x - x_1)$</p>
+                  </div>
+                  <div class="p-3.5 rounded-xl bg-amber-50/70 border border-amber-100">
+                    <p class="font-bold text-amber-900">General Form</p>
+                    <p class="mt-1">$ax + by + c = 0$</p>
+                  </div>
+                </div>
+              </header>
+
+              <section class="bg-white rounded-2xl border border-slate-200 p-5 shadow-xs space-y-4">
+                <h3 class="font-bold text-slate-900 text-lg">Straight Line Equation Form Converter & Plotter</h3>
+                <div class="grid lg:grid-cols-3 gap-5">
+                  <div class="lg:col-span-2">
+                    <div class="canvas-wrapper border border-slate-200 rounded-xl overflow-hidden">
+                      <canvas id="canvas-33" class="math-canvas"></canvas>
+                    </div>
+                  </div>
+                  <div class="space-y-3 bg-slate-50 p-4 rounded-xl border border-slate-200 text-xs">
+                    <div>
+                      <div class="flex justify-between font-bold text-slate-700"><span>Gradient $m$</span><span id="v33-m-v" class="font-mono text-indigo-700">1.5</span></div>
+                      <input type="range" id="v33-m" min="-4" max="4" step="0.5" value="1.5" class="w-full accent-indigo-600" />
+                    </div>
+                    <div>
+                      <div class="flex justify-between font-bold text-slate-700"><span>Point Coordinate $x_1$</span><span id="v33-x1-v" class="font-mono text-indigo-700">2</span></div>
+                      <input type="range" id="v33-x1" min="-4" max="4" step="1" value="2" class="w-full accent-indigo-600" />
+                    </div>
+                    <div>
+                      <div class="flex justify-between font-bold text-slate-700"><span>Point Coordinate $y_1$</span><span id="v33-y1-v" class="font-mono text-indigo-700">1</span></div>
+                      <input type="range" id="v33-y1" min="-4" max="4" step="1" value="1" class="w-full accent-indigo-600" />
+                    </div>
+                    <div id="v33-forms" class="p-3.5 rounded-xl bg-white border border-slate-200 space-y-2.5 text-sm"></div>
+                  </div>
+                </div>
+              </section>
+
+              ${workedExampleHTML(
+                '33',
+                'Finding the Equation of a Line Through Two Points',
+                'Find the equation of the straight line passing through $P(-2, 5)$ and $Q(4, -4)$. Express your answer in the form $ax + by + c = 0$, where $a, b,$ and $c$ are integers.',
+                [
+                  'Find the gradient $m$: $$m = \\frac{-4 - 5}{4 - (-2)} = \\frac{-9}{6} = -\\frac{3}{2}$$',
+                  'Use point-gradient form $y - y_1 = m(x - x_1)$ with $P(-2, 5)$: $$y - 5 = -\\frac{3}{2}(x + 2)$$',
+                  'Multiply both sides by $2$ to clear fractions: $$2y - 10 = -3(x + 2) \\implies 2y - 10 = -3x - 6$$',
+                  'Rearrange into general form: $$3x + 2y - 4 = 0$$'
+                ]
+              )}
+            </div>
+          `;
+        },
+        init() {
+          const graph = new GraphCanvas('canvas-33', { xMin: -7, xMax: 7, yMin: -5, yMax: 5 });
+          const mEl = document.getElementById('v33-m');
+          const x1El = document.getElementById('v33-x1');
+          const y1El = document.getElementById('v33-y1');
+
+          function draw() {
+            graph.resize();
+            graph.clear();
+            graph.drawGrid();
+
+            const m = parseFloat(mEl.value);
+            const x1 = parseFloat(x1El.value);
+            const y1 = parseFloat(y1El.value);
+            const c = y1 - m * x1;
+
+            document.getElementById('v33-m-v').textContent = fmt(m);
+            document.getElementById('v33-x1-v').textContent = fmt(x1);
+            document.getElementById('v33-y1-v').textContent = fmt(y1);
+
+            graph.plotFunction(x => m * x + c, '#4f46e5', 2.8);
+
+            graph.drawLine(x1, y1, x1 + 1, y1, '#f59e0b', 2, true);
+            graph.drawLine(x1 + 1, y1, x1 + 1, y1 + m, '#f59e0b', 2, true);
+
+            graph.drawPoint(0, c, '#059669', `(0, ${fmt(c)})`, 5);
+            if (Math.abs(m) > 1e-6) {
+              const xInt = -c / m;
+              graph.drawPoint(xInt, 0, '#059669', `(${fmt(xInt, 1)}, 0)`, 5);
+            }
+            graph.drawPoint(x1, y1, '#e11d48', `P(${fmt(x1)}, ${fmt(y1)})`, 6);
+
+            let A = Math.round(m * 2);
+            let B = -2;
+            let C = Math.round(c * 2);
+            const g = gcd(gcd(A, B), C);
+            A /= g; B /= g; C /= g;
+            if (A < 0) { A = -A; B = -B; C = -C; }
+
+            const formsEl = document.getElementById('v33-forms');
+            formsEl.innerHTML = `
+              <div><span class="text-[11px] font-bold uppercase text-indigo-600 block">1. Gradient-Intercept</span>$y = ${fmt(m)}x ${signed(c)}$</div>
+              <div class="pt-2 border-t border-slate-100"><span class="text-[11px] font-bold uppercase text-emerald-600 block">2. Point-Gradient</span>$y ${signed(-y1)} = ${fmt(m)}(x ${signed(-x1)})$</div>
+              <div class="pt-2 border-t border-slate-100"><span class="text-[11px] font-bold uppercase text-amber-600 block">3. General Form</span>$${A}x ${B >= 0 ? '+' : '-'} ${Math.abs(B)}y ${signed(C)} = 0$</div>
+            `;
+            renderMath(formsEl);
+          }
+
+          [mEl, x1El, y1El].forEach(el => el.addEventListener('input', draw));
+          activeRedrawFn = draw;
+          draw();
+        }
+      },
+
+      // -----------------------------------------------------------------------
+      // 3.4 THE EQUATION OF A CIRCLE
+      // -----------------------------------------------------------------------
+      '3.4': {
+        render() {
+          return `
+            <div class="space-y-6">
+              <header class="bg-white rounded-2xl border border-slate-200 p-6 shadow-xs">
+                <span class="text-xs font-bold uppercase tracking-wider text-emerald-600">Chapter 3 • Coordinate Geometry</span>
+                <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 mt-1">3.4 The Equation of a Circle</h2>
+                <div class="grid sm:grid-cols-2 gap-3 mt-4 text-sm">
+                  <div class="p-4 rounded-xl bg-indigo-50/70 border border-indigo-100">
+                    <p class="font-bold text-indigo-900 mb-1">Standard (Completed Square) Form</p>
+                    <p>$(x - a)^2 + (y - b)^2 = r^2$<br/><span class="text-xs text-slate-600">Centre $(a, b)$, radius $r$</span></p>
+                  </div>
+                  <div class="p-4 rounded-xl bg-emerald-50/70 border border-emerald-100">
+                    <p class="font-bold text-emerald-900 mb-1">Expanded General Form</p>
+                    <p>$x^2 + y^2 + 2gx + 2fy + c = 0$<br/><span class="text-xs text-slate-600">Centre $(-g, -f)$, radius $r = \\sqrt{g^2 + f^2 - c}$</span></p>
+                  </div>
+                </div>
+                <div class="mt-3 p-3.5 rounded-xl bg-slate-50 border border-slate-200 text-xs sm:text-sm text-slate-700">
+                  <strong>Key Circle Geometry Facts (Cambridge 9709):</strong> (1) The angle in a semicircle is $90^\\circ$ (if $AB$ is a diameter, $AP \\perp BP$). (2) The perpendicular from the centre to a chord bisects the chord. (3) The tangent to a circle is perpendicular to the radius at the point of contact.
+                </div>
+              </header>
+
+              <section class="bg-white rounded-2xl border border-slate-200 p-5 shadow-xs space-y-4">
+                <h3 class="font-bold text-slate-900 text-lg">Interactive Circle Equation Simulator</h3>
+                <div class="grid lg:grid-cols-3 gap-5">
+                  <div class="lg:col-span-2">
+                    <div class="canvas-wrapper border border-slate-200 rounded-xl overflow-hidden">
+                      <canvas id="canvas-34" class="math-canvas"></canvas>
+                    </div>
+                  </div>
+                  <div class="space-y-3 bg-slate-50 p-4 rounded-xl border border-slate-200 text-xs">
+                    <div>
+                      <div class="flex justify-between font-bold text-slate-700"><span>Centre $a$</span><span id="v34-a-v" class="font-mono text-indigo-700">1</span></div>
+                      <input type="range" id="v34-a" min="-4" max="4" step="0.5" value="1" class="w-full accent-indigo-600" />
+                    </div>
+                    <div>
+                      <div class="flex justify-between font-bold text-slate-700"><span>Centre $b$</span><span id="v34-b-v" class="font-mono text-indigo-700">-1</span></div>
+                      <input type="range" id="v34-b" min="-3" max="3" step="0.5" value="-1" class="w-full accent-indigo-600" />
+                    </div>
+                    <div>
+                      <div class="flex justify-between font-bold text-slate-700"><span>Radius $r$</span><span id="v34-r-v" class="font-mono text-emerald-700">3</span></div>
+                      <input type="range" id="v34-r" min="0.5" max="4.5" step="0.5" value="3" class="w-full accent-emerald-600" />
+                    </div>
+                    <div id="v34-eq" class="p-3.5 rounded-xl bg-white border border-slate-200 space-y-2 text-xs sm:text-sm"></div>
+                  </div>
+                </div>
+              </section>
+
+              ${workedExampleHTML(
+                '34',
+                'Finding the Centre and Radius by Completing the Square',
+                'A circle has equation $x^2 + y^2 - 6x + 8y - 11 = 0$. Find the coordinates of its centre and the length of its radius.',
+                [
+                  'Group the $x$ and $y$ terms: $$(x^2 - 6x) + (y^2 + 8y) = 11$$',
+                  'Complete the square for both variables: $$(x - 3)^2 - 9 + (y + 4)^2 - 16 = 11$$',
+                  'Simplify into standard form: $$(x - 3)^2 + (y + 4)^2 = 11 + 9 + 16 = 36$$',
+                  'Therefore, the centre is <strong>$(3, -4)$</strong> and the radius is $r = \\sqrt{36} = 6$.'
+                ]
+              )}
+            </div>
+          `;
+        },
+        init() {
+          const graph = new GraphCanvas('canvas-34', { xMin: -7, xMax: 7, yMin: -5.5, yMax: 5.5 });
+          const aEl = document.getElementById('v34-a');
+          const bEl = document.getElementById('v34-b');
+          const rEl = document.getElementById('v34-r');
+
+          function draw() {
+            graph.resize();
+            graph.clear();
+            graph.drawGrid();
+
+            const a = parseFloat(aEl.value);
+            const b = parseFloat(bEl.value);
+            const r = parseFloat(rEl.value);
+            document.getElementById('v34-a-v').textContent = fmt(a);
+            document.getElementById('v34-b-v').textContent = fmt(b);
+            document.getElementById('v34-r-v').textContent = fmt(r);
+
+            graph.drawCircle(a, b, r, '#4f46e5', 'rgba(79, 70, 229, 0.08)', 2.8);
+            graph.drawLine(a, b, a + r, b, '#059669', 2, true);
+            graph.drawPoint(a, b, '#4f46e5', `C(${fmt(a)}, ${fmt(b)})`, 5.5);
+            graph.drawPoint(a + r, b, '#059669', `r = ${fmt(r)}`, 4.5, [6, -10]);
+
+            const g = -a, f = -b;
+            const c = a * a + b * b - r * r;
+
+            const eqEl = document.getElementById('v34-eq');
+            eqEl.innerHTML = `
+              <div><span class="text-[11px] font-bold uppercase text-indigo-600 block">Standard Form</span>$$(x ${signed(-a)})^2 + (y ${signed(-b)})^2 = ${fmt(r * r)}$$</div>
+              <div class="pt-2 border-t border-slate-100"><span class="text-[11px] font-bold uppercase text-emerald-600 block">Expanded General Form</span>$$x^2 + y^2 ${signed(2 * g)}x ${signed(2 * f)}y ${signed(c)} = 0$$</div>
+              <div class="pt-2 border-t border-slate-100 text-xs text-slate-600">
+                Parameters: $g = ${fmt(g)}$, $f = ${fmt(f)}$, $c = ${fmt(c)}$
+              </div>
+            `;
+            renderMath(eqEl);
+          }
+
+          [aEl, bEl, rEl].forEach(el => el.addEventListener('input', draw));
+          activeRedrawFn = draw;
+          draw();
+        }
+      },
+
+      // -----------------------------------------------------------------------
+      // 3.5 INTERSECTIONS OF LINES AND CIRCLES
+      // -----------------------------------------------------------------------
+      '3.5': {
+        render() {
+          return `
+            <div class="space-y-6">
+              <header class="bg-white rounded-2xl border border-slate-200 p-6 shadow-xs">
+                <span class="text-xs font-bold uppercase tracking-wider text-emerald-600">Chapter 3 • Coordinate Geometry</span>
+                <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 mt-1">3.5 Intersections of Lines and Circles</h2>
+                <p class="text-slate-600 mt-2 text-sm sm:text-base leading-relaxed">
+                  Substituting a linear equation $y = mx + c$ into a circle equation yields a quadratic equation $Ax^2 + Bx + C = 0$. The geometric relationship between the line and the circle is determined by the <strong>discriminant</strong> $\\Delta = B^2 - 4AC$:
+                </p>
+                <div class="grid sm:grid-cols-3 gap-3 mt-4 text-xs sm:text-sm">
+                  <div class="p-3 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-900"><strong>$\\Delta > 0$:</strong> Intersects at 2 distinct points (secant)</div>
+                  <div class="p-3 rounded-xl bg-amber-50 border border-amber-200 text-amber-900"><strong>$\\Delta = 0$:</strong> Touches at 1 point (<em>tangent</em>)</div>
+                  <div class="p-3 rounded-xl bg-rose-50 border border-rose-200 text-rose-900"><strong>$\\Delta < 0$:</strong> Does not intersect the circle</div>
+                </div>
+              </header>
+
+              <section class="bg-white rounded-2xl border border-slate-200 p-5 shadow-xs space-y-4">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                  <h3 class="font-bold text-slate-900 text-lg">Line & Circle Intersection Simulator</h3>
+                  <button id="v35-snap-tan" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-amber-500 text-white hover:bg-amber-600 transition">Snap to Tangent ($\\Delta = 0$)</button>
+                </div>
+
+                <div class="grid lg:grid-cols-3 gap-5">
+                  <div class="lg:col-span-2">
+                    <div class="canvas-wrapper border border-slate-200 rounded-xl overflow-hidden">
+                      <canvas id="canvas-35" class="math-canvas"></canvas>
+                    </div>
+                  </div>
+                  <div class="space-y-3 bg-slate-50 p-4 rounded-xl border border-slate-200 text-xs">
+                    <div class="p-2.5 rounded-lg bg-white border border-slate-200 space-y-2">
+                      <p class="font-bold text-indigo-700">Circle: $(x - a)^2 + (y - b)^2 = r^2$</p>
+                      <div class="grid grid-cols-3 gap-2">
+                        <div><span>$a$: <strong id="v35-a-v">0</strong></span><input type="range" id="v35-a" min="-3" max="3" step="0.5" value="0" class="w-full accent-indigo-600" /></div>
+                        <div><span>$b$: <strong id="v35-b-v">0</strong></span><input type="range" id="v35-b" min="-3" max="3" step="0.5" value="0" class="w-full accent-indigo-600" /></div>
+                        <div><span>$r$: <strong id="v35-r-v">3</strong></span><input type="range" id="v35-r" min="1" max="4" step="0.5" value="3" class="w-full accent-indigo-600" /></div>
+                      </div>
+                    </div>
+                    <div class="p-2.5 rounded-lg bg-white border border-slate-200 space-y-2">
+                      <p class="font-bold text-emerald-700">Line: $y = mx + c$</p>
+                      <div>
+                        <div class="flex justify-between"><span>Gradient $m$</span><span id="v35-m-v" class="font-mono font-bold">1</span></div>
+                        <input type="range" id="v35-m" min="-3" max="3" step="0.25" value="1" class="w-full accent-emerald-600" />
+                      </div>
+                      <div>
+                        <div class="flex justify-between"><span>y-intercept $c$</span><span id="v35-c-v" class="font-mono font-bold">1</span></div>
+                        <input type="range" id="v35-c" min="-6" max="6" step="0.1" value="1" class="w-full accent-emerald-600" />
+                      </div>
+                    </div>
+                    <div id="v35-analysis" class="p-3 rounded-lg bg-white border border-slate-200 space-y-1.5"></div>
+                  </div>
+                </div>
+              </section>
+
+              ${workedExampleHTML(
+                '35',
+                'Finding the Set of Values of $k$ for Two Distinct Intersections',
+                'The line $y = x + k$ intersects the circle $x^2 + y^2 = 8$ at two distinct points. Find the set of possible values of $k$.',
+                [
+                  'Substitute $y = x + k$ into the circle equation: $$x^2 + (x + k)^2 = 8 \\implies 2x^2 + 2kx + (k^2 - 8) = 0$$',
+                  'For two distinct points of intersection, the discriminant $\\Delta = B^2 - 4AC > 0$: $$(2k)^2 - 4(2)(k^2 - 8) > 0$$',
+                  'Simplify the inequality: $$4k^2 - 8k^2 + 64 > 0 \\implies -4k^2 + 64 > 0 \\implies k^2 < 16$$',
+                  'Taking square roots gives the set of values <strong>$-4 < k < 4$</strong>.'
+                ]
+              )}
+            </div>
+          `;
+        },
+        init() {
+          const graph = new GraphCanvas('canvas-35', { xMin: -7, xMax: 7, yMin: -5.5, yMax: 5.5 });
+          const els = {
+            a: document.getElementById('v35-a'),
+            b: document.getElementById('v35-b'),
+            r: document.getElementById('v35-r'),
+            m: document.getElementById('v35-m'),
+            c: document.getElementById('v35-c')
+          };
+
+          function draw() {
+            graph.resize();
+            graph.clear();
+            graph.drawGrid();
+
+            const a = parseFloat(els.a.value);
+            const b = parseFloat(els.b.value);
+            const r = parseFloat(els.r.value);
+            const m = parseFloat(els.m.value);
+            const c = parseFloat(els.c.value);
+
+            document.getElementById('v35-a-v').textContent = fmt(a);
+            document.getElementById('v35-b-v').textContent = fmt(b);
+            document.getElementById('v35-r-v').textContent = fmt(r);
+            document.getElementById('v35-m-v').textContent = fmt(m);
+            document.getElementById('v35-c-v').textContent = fmt(c, 2);
+
+            graph.drawCircle(a, b, r, '#4f46e5', 'rgba(79, 70, 229, 0.08)', 2.8);
+            graph.drawPoint(a, b, '#4f46e5', '', 4);
+            graph.plotFunction(x => m * x + c, '#059669', 2.5);
+
+            const A = 1 + m * m;
+            const B = 2 * (m * (c - b) - a);
+            const C = a * a + (c - b) * (c - b) - r * r;
+            const D = B * B - 4 * A * C;
+
+            let statusHTML = '';
+            let ptsHTML = '';
+            if (Math.abs(D) < 0.08) {
+              const x0 = -B / (2 * A);
+              const y0 = m * x0 + c;
+              graph.drawPoint(x0, y0, '#f59e0b', `T(${fmt(x0,1)}, ${fmt(y0,1)})`, 6.5);
+              statusHTML = '<span class="px-2 py-0.5 rounded-full bg-amber-100 text-amber-800 font-bold">Tangent ($\\Delta = 0$)</span>';
+              ptsHTML = `Point of tangency: $(${fmt(x0,2)}, ${fmt(y0,2)})$`;
+            } else if (D > 0) {
+              const x1 = (-B + Math.sqrt(D)) / (2 * A);
+              const y1 = m * x1 + c;
+              const x2 = (-B - Math.sqrt(D)) / (2 * A);
+              const y2 = m * x2 + c;
+              graph.drawPoint(x1, y1, '#e11d48', `P₁`, 6);
+              graph.drawPoint(x2, y2, '#e11d48', `P₂`, 6);
+              statusHTML = '<span class="px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 font-bold">2 Intersections ($\\Delta > 0$)</span>';
+              ptsHTML = `$P_1(${fmt(x1,2)}, ${fmt(y1,2)})$ & $P_2(${fmt(x2,2)}, ${fmt(y2,2)})$`;
+            } else {
+              statusHTML = '<span class="px-2 py-0.5 rounded-full bg-rose-100 text-rose-800 font-bold">No Intersection ($\\Delta < 0$)</span>';
+              ptsHTML = 'No real points of intersection.';
+            }
+
+            const an = document.getElementById('v35-analysis');
+            an.innerHTML = `
+              <div class="flex items-center justify-between"><span>Condition:</span>${statusHTML}</div>
+              <div>Quadratic: $${fmt(A)}x^2 ${signed(B)}x ${signed(C)} = 0$</div>
+              <div>Discriminant: $\\Delta = B^2 - 4AC = ${fmt(Math.abs(D) < 0.08 ? 0 : D, 2)}$</div>
+              <div class="text-slate-700">${ptsHTML}</div>
+            `;
+            renderMath(an);
+          }
+
+          document.getElementById('v35-snap-tan').addEventListener('click', () => {
+            const a = parseFloat(els.a.value);
+            const b = parseFloat(els.b.value);
+            const r = parseFloat(els.r.value);
+            const m = parseFloat(els.m.value);
+            const cTan = b - m * a + r * Math.sqrt(1 + m * m);
+            els.c.value = Math.max(-6, Math.min(6, cTan));
+            draw();
+          });
+
+          Object.values(els).forEach(el => el.addEventListener('input', draw));
+          activeRedrawFn = draw;
+          draw();
+        }
+      }
+    };
+
+    // =========================================================================
+    // 5. INTERACTIVE PRACTICE QUIZ BANK (12 CAMBRIDGE AS LEVEL QUESTIONS)
+    // =========================================================================
+
+    const QUIZ_QUESTIONS = [
+      {
+        id: 1, chapter: 2, topic: '2.1 Concept of a Function', type: 'mcq',
+        question: 'The function $f$ is defined by $f(x) = 2(x - 3)^2 - 5$ for $x \\in \\mathbb{R}$. Which of the following gives the <strong>range</strong> of $f$?',
+        options: ['$f(x) \\ge 3$', '$f(x) \\ge -5$', '$f(x) \\le -5$', '$f(x) \\in \\mathbb{R}$'],
+        answer: 1,
+        hints: [
+          'Recall that a squared expression $(x - 3)^2$ is always $\\ge 0$ for all real values of $x$.',
+          'The minimum value of $f(x)$ occurs at the vertex where $(x - 3)^2 = 0$, i.e. when $x = 3$.'
+        ],
+        steps: [
+          'Since $(x - 3)^2 \\ge 0$ for all $x \\in \\mathbb{R}$, multiplying by $2$ gives $2(x - 3)^2 \\ge 0$.',
+          'Subtracting $5$ from both sides yields $2(x - 3)^2 - 5 \\ge -5$.',
+          'Therefore, the range of $f$ is <strong>$f(x) \\ge -5$</strong>.'
+        ]
+      },
+      {
+        id: 2, chapter: 2, topic: '2.2 Composite Functions', type: 'input',
+        question: 'Functions $f$ and $g$ are defined by $f(x) = 3x - 2$ and $g(x) = x^2 + 1$. Find the exact value of $\\mathrm{fg}(2)$.',
+        placeholder: 'Enter a number...',
+        accepted: ['13'],
+        hints: [
+          '$\\mathrm{fg}(2)$ means $f(g(2))$, so evaluate the inner function $g(2)$ first.',
+          'Substitute the resulting value of $g(2)$ into $f(x) = 3x - 2$.'
+        ],
+        steps: [
+          'Evaluate the inner function: $g(2) = 2^2 + 1 = 5$.',
+          'Substitute into the outer function: $f(5) = 3(5) - 2 = 15 - 2 = 13$.',
+          'Thus, $\\mathrm{fg}(2) = 13$.'
+        ]
+      },
+      {
+        id: 3, chapter: 2, topic: '2.2 Composite Functions', type: 'mcq',
+        question: 'Given $f(x) = \\sqrt{x - 4}$ for $x \\ge 4$ and $g(x) = 2x + 1$, what is the largest domain of $x$ for which the composite function $\\mathrm{fg}(x)$ is defined?',
+        options: ['$x \\ge 4$', '$x \\ge 2$', '$x \\ge 1.5$', '$x \\ge 3$'],
+        answer: 2,
+        hints: [
+          'The existence condition for $\\mathrm{fg}(x)$ requires $\\text{Range}(g) \\subseteq \\text{Domain}(f)$.',
+          'We need the output of $g(x)$ to satisfy $g(x) \\ge 4$, so solve $2x + 1 \\ge 4$.'
+        ],
+        steps: [
+          'The domain of $f$ requires its input to be at least $4$.',
+          'Set $g(x) \\ge 4$: $2x + 1 \\ge 4 \\implies 2x \\ge 3$.',
+          'Dividing by $2$ gives <strong>$x \\ge 1.5$</strong>.'
+        ]
+      },
+      {
+        id: 4, chapter: 2, topic: '2.3 Inverse of a Function', type: 'mcq',
+        question: 'The function $f(x) = (x + 2)^2 - 3$ is defined for $x \\ge k$. What is the smallest value of $k$ for which $f$ has an inverse?',
+        options: ['$k = -3$', '$k = -2$', '$k = 0$', '$k = 2$'],
+        answer: 1,
+        hints: [
+          'An inverse function $f^{-1}$ exists if and only if $f$ is one-to-one.',
+          'For a quadratic function, restricting the domain at the $x$-coordinate of the vertex ensures it is one-to-one.'
+        ],
+        steps: [
+          'The vertex of the parabola $y = (x + 2)^2 - 3$ is at $(-2, -3)$, with axis of symmetry $x = -2$.',
+          'For $f$ to be one-to-one on the domain $x \\ge k$, the domain must not extend to the left of the axis of symmetry.',
+          'Hence the smallest possible value is <strong>$k = -2$</strong>.'
+        ]
+      },
+      {
+        id: 5, chapter: 2, topic: '2.4 Graph of f(x) & f⁻¹(x)', type: 'input',
+        question: 'The point $P(5, -2)$ lies on the curve $y = f(x)$. If $Q(a, b)$ is the corresponding point on the curve $y = f^{-1}(x)$, find the value of $a + b$.',
+        placeholder: 'Enter a number...',
+        accepted: ['3'],
+        hints: [
+          'The graph of $y = f^{-1}(x)$ is the reflection of $y = f(x)$ in the line $y = x$.',
+          'Reflection in the line $y = x$ swaps coordinates: $(x, y) \\mapsto (y, x)$.'
+        ],
+        steps: [
+          'Reflecting $P(5, -2)$ in the line $y = x$ maps it to $Q(-2, 5)$ on $y = f^{-1}(x)$.',
+          'Thus $a = -2$ and $b = 5$.',
+          'Therefore, $a + b = -2 + 5 = 3$.'
+        ]
+      },
+      {
+        id: 6, chapter: 2, topic: '2.5 Transformations', type: 'mcq',
+        question: 'The graph of $y = f(x)$ undergoes a translation by $\\binom{0}{3}$ followed by a stretch parallel to the $y$-axis with scale factor $2$. Find the equation of the resulting curve.',
+        options: ['$y = 2f(x) + 3$', '$y = 2f(x) + 6$', '$y = f(2x) + 3$', '$y = 2f(x + 3)$'],
+        answer: 1,
+        hints: [
+          'First apply the vertical translation $\\binom{0}{3}$ to obtain $y = f(x) + 3$.',
+          'Next, a stretch parallel to the $y$-axis by scale factor $2$ multiplies the entire $y$-expression by $2$.'
+        ],
+        steps: [
+          'Step 1 (Translation $\\binom{0}{3}$): $y = f(x) + 3$.',
+          'Step 2 (Vertical stretch, factor $2$): $y = 2\\bigl(f(x) + 3\\bigr)$.',
+          'Expanding gives <strong>$y = 2f(x) + 6$</strong>.'
+        ]
+      },
+      {
+        id: 7, chapter: 3, topic: '3.1 Length & Midpoint', type: 'input',
+        question: 'Calculate the length of the line segment joining the points $A(-1, 2)$ and $B(5, 10)$.',
+        placeholder: 'Enter a number...',
+        accepted: ['10'],
+        hints: [
+          'Use the distance formula: $AB = \\sqrt{(x_2 - x_1)^2 + (y_2 - y_1)^2}$.',
+          'Compute $\\Delta x = 5 - (-1) = 6$ and $\\Delta y = 10 - 2 = 8$.'
+        ],
+        steps: [
+          'Find the coordinate differences: $\\Delta x = 5 - (-1) = 6$ and $\\Delta y = 10 - 2 = 8$.',
+          'Substitute into the distance formula: $AB = \\sqrt{6^2 + 8^2} = \\sqrt{36 + 64} = \\sqrt{100}$.',
+          'Hence $AB = 10$.'
+        ]
+      },
+      {
+        id: 8, chapter: 3, topic: '3.2 Parallel & Perpendicular', type: 'mcq',
+        question: 'Line $L_1$ passes through the points $(1, 3)$ and $(5, 5)$. What is the gradient of a line $L_2$ that is <strong>perpendicular</strong> to $L_1$?',
+        options: ['$\\frac{1}{2}$', '$-\\frac{1}{2}$', '$2$', '$-2$'],
+        answer: 3,
+        hints: [
+          'First find the gradient $m_1$ of $L_1$ using $m_1 = \\frac{y_2 - y_1}{x_2 - x_1}$.',
+          'Apply the perpendicularity condition $m_1 \\times m_2 = -1$.'
+        ],
+        steps: [
+          'Gradient of $L_1$: $m_1 = \\frac{5 - 3}{5 - 1} = \\frac{2}{4} = \\frac{1}{2}$.',
+          'For perpendicular lines: $m_2 = -\\frac{1}{m_1} = -\\frac{1}{1/2} = -2$.',
+          'Thus the gradient of $L_2$ is <strong>$-2$</strong>.'
+        ]
+      },
+      {
+        id: 9, chapter: 3, topic: '3.3 Straight Line Equations', type: 'mcq',
+        question: 'Find the equation of the straight line with gradient $2$ passing through $(3, -1)$ in the general form $ax + by + c = 0$.',
+        options: ['$2x - y - 7 = 0$', '$2x - y + 7 = 0$', '$2x + y - 5 = 0$', '$x - 2y - 5 = 0$'],
+        answer: 0,
+        hints: [
+          'Use the point-gradient formula: $y - y_1 = m(x - x_1)$.',
+          'Substitute $(x_1, y_1) = (3, -1)$ and $m = 2$, then rearrange all terms onto one side.'
+        ],
+        steps: [
+          'Substitute into $y - y_1 = m(x - x_1)$: $y - (-1) = 2(x - 3) \\implies y + 1 = 2x - 6$.',
+          'Subtract $y + 1$ from both sides: $0 = 2x - y - 7$.',
+          'So the equation is <strong>$2x - y - 7 = 0$</strong>.'
+        ]
+      },
+      {
+        id: 10, chapter: 3, topic: '3.4 Equation of a Circle', type: 'input',
+        question: 'A circle has equation $x^2 + y^2 + 4x - 6y - 3 = 0$. Find the length of its <strong>radius</strong>.',
+        placeholder: 'Enter a number...',
+        accepted: ['4'],
+        hints: [
+          'Compare with $x^2 + y^2 + 2gx + 2fy + c = 0$ to identify $g = 2$, $f = -3$, and $c = -3$ (or complete the square).',
+          'Use the radius formula $r = \\sqrt{g^2 + f^2 - c}$.'
+        ],
+        steps: [
+          'From $x^2 + y^2 + 4x - 6y - 3 = 0$, we have $2g = 4 \\implies g = 2$, $2f = -6 \\implies f = -3$, and $c = -3$.',
+          'Compute the radius: $r = \\sqrt{2^2 + (-3)^2 - (-3)} = \\sqrt{4 + 9 + 3} = \\sqrt{16}$.',
+          'Therefore, the radius is <strong>$4$</strong>.'
+        ]
+      },
+      {
+        id: 11, chapter: 3, topic: '3.5 Line & Circle Intersections', type: 'mcq',
+        question: 'The line $y = 2x + c$ intersects the circle $x^2 + y^2 = 5$ at two distinct points. Which discriminant condition must hold?',
+        options: ['$\\Delta < 0$', '$\\Delta = 0$', '$\\Delta > 0$', '$\\Delta \\ge 0$'],
+        answer: 2,
+        hints: [
+          'Substituting $y = 2x + c$ into $x^2 + y^2 = 5$ produces a quadratic equation $Ax^2 + Bx + C = 0$.',
+          'Two distinct points of intersection correspond to two distinct real roots of the quadratic.'
+        ],
+        steps: [
+          'Substituting $y = 2x + c$ into $x^2 + y^2 = 5$ gives $5x^2 + 4cx + (c^2 - 5) = 0$.',
+          'For two distinct real roots (two separate intersection points), the discriminant must satisfy <strong>$\\Delta > 0$</strong>.'
+        ]
+      },
+      {
+        id: 12, chapter: 3, topic: '3.5 Line & Circle Intersections', type: 'input',
+        question: 'The line $y = x + k$ (where $k > 0$) is a tangent to the circle $x^2 + y^2 = 8$. Find the exact value of $k$.',
+        placeholder: 'Enter a number...',
+        accepted: ['4'],
+        hints: [
+          'Substitute $y = x + k$ into $x^2 + y^2 = 8$ to obtain the quadratic $2x^2 + 2kx + (k^2 - 8) = 0$.',
+          'Since the line is a tangent to the circle, set the discriminant $\\Delta = B^2 - 4AC = 0$.'
+        ],
+        steps: [
+          'Substitute $y = x + k$: $x^2 + (x + k)^2 = 8 \\implies 2x^2 + 2kx + (k^2 - 8) = 0$.',
+          'Apply the tangency condition $\\Delta = 0$: $(2k)^2 - 4(2)(k^2 - 8) = 0 \\implies 4k^2 - 8k^2 + 64 = 0$.',
+          'Simplify: $-4k^2 = -64 \\implies k^2 = 16$. Since $k > 0$, we obtain <strong>$k = 4$</strong>.'
+        ]
+      }
+    ];
+
+    const quizState = {
+      filter: 'all',
+      answers: {},
+      hintsShown: {},
+      stepsShown: {}
+    };
+
+    function updateScoreBadges() {
+      const total = QUIZ_QUESTIONS.length;
+      const correct = Object.values(quizState.answers).filter(a => a.isCorrect).length;
+      const badgeText = `${correct}/${total}`;
+      const sb = document.getElementById('sidebar-score-badge');
+      const mb = document.getElementById('mobile-score-badge');
+      if (sb) sb.textContent = badgeText;
+      if (mb) mb.textContent = badgeText;
+    }
+
+    function renderQuizView() {
+      const total = QUIZ_QUESTIONS.length;
+      const answeredCount = Object.keys(quizState.answers).length;
+      const correctCount = Object.values(quizState.answers).filter(a => a.isCorrect).length;
+      const pct = Math.round((correctCount / total) * 100);
+
+      const filtered = QUIZ_QUESTIONS.filter(q => {
+        if (quizState.filter === 'ch2') return q.chapter === 2;
+        if (quizState.filter === 'ch3') return q.chapter === 3;
+        return true;
+      });
+
+      const cardsHTML = filtered.map(q => {
+        const ans = quizState.answers[q.id];
+        const hintCount = quizState.hintsShown[q.id] || 0;
+        const stepCount = quizState.stepsShown[q.id] || 0;
+
+        let inputHTML = '';
+        if (q.type === 'mcq') {
+          inputHTML = `<div class="grid sm:grid-cols-2 gap-2.5 mt-3">` + q.options.map((opt, idx) => {
+            const checked = ans && ans.userVal === idx ? 'checked' : '';
+            return `
+              <label class="flex items-center gap-2.5 p-3 rounded-xl border border-slate-200 bg-slate-50/70 hover:bg-indigo-50/50 hover:border-indigo-300 cursor-pointer transition text-sm">
+                <input type="radio" name="q-${q.id}" value="${idx}" ${checked} class="w-4 h-4 accent-indigo-600" />
+                <span>${opt}</span>
+              </label>
+            `;
+          }).join('') + `</div>`;
+        } else {
+          const val = ans ? ans.userVal : '';
+          inputHTML = `
+            <div class="mt-3 flex items-center gap-3">
+              <input type="text" id="q-input-${q.id}" value="${val}" placeholder="${q.placeholder}" class="w-full sm:w-64 rounded-xl border border-slate-300 px-3.5 py-2 text-sm font-mono focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+            </div>
+          `;
+        }
+
+        let feedbackHTML = '';
+        if (ans) {
+          feedbackHTML = ans.isCorrect
+            ? `<div class="p-3 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-800 text-sm font-semibold">✓ Correct! Well done.</div>`
+            : `<div class="p-3 rounded-xl bg-rose-50 border border-rose-200 text-rose-800 text-sm font-semibold">✕ Incorrect. Review your working or reveal the step-by-step mark scheme solution below.</div>`;
+        }
+
+        let hintsHTML = '';
+        if (hintCount > 0) {
+          hintsHTML = `<div class="p-3.5 rounded-xl bg-amber-50 border border-amber-200 space-y-1.5 text-xs sm:text-sm text-amber-900">` +
+            q.hints.slice(0, hintCount).map((h, i) => `<p><strong>Hint ${i + 1}:</strong> ${h}</p>`).join('') +
+          `</div>`;
+        }
+
+        let stepsHTML = '';
+        if (stepCount > 0) {
+          stepsHTML = `<div class="p-4 rounded-xl bg-indigo-50/60 border border-indigo-100 space-y-2.5 text-sm">` +
+            `<p class="text-xs font-bold uppercase tracking-wider text-indigo-700">Step-by-Step Solution (${stepCount}/${q.steps.length})</p>` +
+            q.steps.slice(0, stepCount).map((s, i) => `
+              <div class="flex gap-2.5 items-start">
+                <span class="flex-shrink-0 w-5 h-5 rounded-full bg-indigo-600 text-white text-[11px] font-bold flex items-center justify-center mt-0.5">${i + 1}</span>
+                <div class="text-slate-800">${s}</div>
+              </div>
+            `).join('') +
+          `</div>`;
+        }
+
+        return `
+          <article class="bg-white rounded-2xl border border-slate-200 p-5 shadow-xs space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div class="flex items-center gap-2">
+                <span class="px-2.5 py-0.5 rounded-full text-xs font-bold ${q.chapter === 2 ? 'bg-indigo-100 text-indigo-800' : 'bg-emerald-100 text-emerald-800'}">Question #${q.id}</span>
+                <span class="text-xs font-medium text-slate-500">${q.topic}</span>
+              </div>
+              <span class="text-[11px] font-semibold uppercase tracking-wider text-slate-400">${q.type === 'mcq' ? 'Multiple Choice' : 'Exact Value'}</span>
+            </div>
+
+            <div class="text-sm sm:text-base text-slate-800 leading-relaxed">${q.question}</div>
+
+            ${inputHTML}
+
+            <div class="flex flex-wrap items-center gap-2 pt-1">
+              <button onclick="checkQuizAnswer(${q.id})" class="px-4 py-2 rounded-xl bg-indigo-600 text-white text-xs sm:text-sm font-semibold hover:bg-indigo-700 transition">
+                Check Answer
+              </button>
+              <button onclick="revealQuizHint(${q.id})" ${hintCount >= q.hints.length ? 'disabled' : ''} class="px-3.5 py-2 rounded-xl bg-amber-100 text-amber-900 text-xs sm:text-sm font-semibold hover:bg-amber-200 disabled:opacity-50 transition">
+                Get Hint (${hintCount}/${q.hints.length})
+              </button>
+              <button onclick="revealNextStep(${q.id})" ${stepCount >= q.steps.length ? 'disabled' : ''} class="px-3.5 py-2 rounded-xl bg-slate-100 text-slate-700 text-xs sm:text-sm font-semibold hover:bg-slate-200 disabled:opacity-50 transition">
+                ${stepCount === 0 ? 'Reveal Step 1' : `Reveal Next Step (${stepCount}/${q.steps.length})`}
+              </button>
+              ${stepCount < q.steps.length ? `
+                <button onclick="revealAllSteps(${q.id})" class="px-3 py-2 rounded-xl text-xs font-semibold text-indigo-600 hover:bg-indigo-50 transition">
+                  Reveal All Steps
+                </button>
+              ` : ''}
+            </div>
+
+            ${feedbackHTML}
+            ${hintsHTML}
+            ${stepsHTML}
+          </article>
+        `;
+      }).join('');
+
+      const html = `
+        <div class="space-y-6">
+          <!-- Score Tracker Header -->
+          <header class="bg-white rounded-2xl border border-slate-200 p-6 shadow-xs space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-4">
+              <div>
+                <span class="text-xs font-bold uppercase tracking-wider text-indigo-600">Self-Assessment • Cambridge 9709</span>
+                <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 mt-1">Interactive Practice Quiz</h2>
+              </div>
+              <button onclick="resetQuiz()" class="px-3.5 py-2 rounded-xl border border-slate-300 text-xs font-semibold text-slate-700 hover:bg-slate-100 transition">
+                Reset Quiz
+              </button>
+            </div>
+
+            <div class="grid grid-cols-3 gap-3 text-center">
+              <div class="p-3 rounded-xl bg-emerald-50 border border-emerald-100">
+                <div class="text-xl sm:text-2xl font-extrabold text-emerald-700">${correctCount}</div>
+                <div class="text-xs font-medium text-emerald-800">Correct</div>
+              </div>
+              <div class="p-3 rounded-xl bg-indigo-50 border border-indigo-100">
+                <div class="text-xl sm:text-2xl font-extrabold text-indigo-700">${answeredCount}/${total}</div>
+                <div class="text-xs font-medium text-indigo-800">Attempted</div>
+              </div>
+              <div class="p-3 rounded-xl bg-slate-100 border border-slate-200">
+                <div class="text-xl sm:text-2xl font-extrabold text-slate-800">${pct}%</div>
+                <div class="text-xs font-medium text-slate-600">Accuracy</div>
+              </div>
+            </div>
+
+            <div class="w-full h-2.5 bg-slate-100 rounded-full overflow-hidden">
+              <div class="h-full bg-gradient-to-r from-indigo-500 to-emerald-500 transition-all duration-300" style="width: ${pct}%"></div>
+            </div>
+
+            <!-- Filter Buttons -->
+            <div class="flex flex-wrap gap-2 pt-1">
+              <button onclick="setQuizFilter('all')" class="px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition ${quizState.filter === 'all' ? 'bg-indigo-600 text-white' : 'bg-slate-100 text-slate-700 hover:bg-slate-200'}">All Questions (12)</button>
+              <button onclick="setQuizFilter('ch2')" class="px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition ${quizState.filter === 'ch2' ? 'bg-indigo-600 text-white' : 'bg-slate-100 text-slate-700 hover:bg-slate-200'}">Chapter 2: Functions (6)</button>
+              <button onclick="setQuizFilter('ch3')" class="px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition ${quizState.filter === 'ch3' ? 'bg-indigo-600 text-white' : 'bg-slate-100 text-slate-700 hover:bg-slate-200'}">Chapter 3: Coordinate Geometry (6)</button>
+            </div>
+          </header>
+
+          <div class="space-y-4">
+            ${cardsHTML}
+          </div>
+        </div>
+      `;
+
+      const container = document.getElementById('app-content');
+      container.innerHTML = html;
+      activeRedrawFn = null;
+      renderMath(container);
+      updateScoreBadges();
+    }
+
+    function setQuizFilter(f) {
+      quizState.filter = f;
+      renderQuizView();
+    }
+
+    function checkQuizAnswer(id) {
+      const q = QUIZ_QUESTIONS.find(item => item.id === id);
+      if (!q) return;
+      if (q.type === 'mcq') {
+        const selected = document.querySelector(`input[name="q-${id}"]:checked`);
+        if (!selected) return;
+        const val = parseInt(selected.value, 10);
+        quizState.answers[id] = { userVal: val, isCorrect: val === q.answer };
+      } else {
+        const inputEl = document.getElementById(`q-input-${id}`);
+        if (!inputEl) return;
+        const raw = inputEl.value.trim().replace(/\s+/g, '').replace(',', '.');
+        if (!raw) return;
+        const isCorrect = q.accepted.some(acc => acc.toLowerCase() === raw.toLowerCase());
+        quizState.answers[id] = { userVal: inputEl.value.trim(), isCorrect };
+      }
+      renderQuizView();
+    }
+
+    function revealQuizHint(id) {
+      const q = QUIZ_QUESTIONS.find(item => item.id === id);
+      if (!q) return;
+      const cur = quizState.hintsShown[id] || 0;
+      if (cur < q.hints.length) {
+        quizState.hintsShown[id] = cur + 1;
+        renderQuizView();
+      }
+    }
+
+    function revealNextStep(id) {
+      const q = QUIZ_QUESTIONS.find(item => item.id === id);
+      if (!q) return;
+      const cur = quizState.stepsShown[id] || 0;
+      if (cur < q.steps.length) {
+        quizState.stepsShown[id] = cur + 1;
+        renderQuizView();
+      }
+    }
+
+    function revealAllSteps(id) {
+      const q = QUIZ_QUESTIONS.find(item => item.id === id);
+      if (!q) return;
+      quizState.stepsShown[id] = q.steps.length;
+      renderQuizView();
+    }
+
+    function resetQuiz() {
+      quizState.answers = {};
+      quizState.hintsShown = {};
+      quizState.stepsShown = {};
+      renderQuizView();
+    }
+
+    // =========================================================================
+    // 6. ROUTING, SIDEBAR DRAWER & INITIALIZATION
+    // =========================================================================
+
+    let currentRoute = '2.1';
+
+    function navigateTo(route) {
+      currentRoute = route;
+
+      document.querySelectorAll('.nav-item').forEach(btn => {
+        const isActive = btn.dataset.nav === route;
+        if (isActive) {
+          btn.classList.add('bg-indigo-50', 'text-indigo-700', 'font-bold');
+          btn.classList.remove('text-slate-600', 'hover:bg-slate-100');
+        } else {
+          btn.classList.remove('bg-indigo-50', 'text-indigo-700', 'font-bold');
+          btn.classList.add('text-slate-600', 'hover:bg-slate-100');
+        }
+      });
+
+      closeMobileSidebar();
+
+      if (route === 'quiz') {
+        renderQuizView();
+      } else if (VIEWS[route]) {
+        const container = document.getElementById('app-content');
+        container.innerHTML = VIEWS[route].render();
+        renderMath(container);
+        VIEWS[route].init();
+      }
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    const sidebar = document.getElementById('sidebar');
+    const backdrop = document.getElementById('sidebar-backdrop');
+    function openMobileSidebar() {
+      sidebar.classList.remove('-translate-x-full');
+      backdrop.classList.remove('hidden');
+    }
+    function closeMobileSidebar() {
+      sidebar.classList.add('-translate-x-full');
+      backdrop.classList.add('hidden');
+    }
+
+    document.getElementById('mobile-menu-btn').addEventListener('click', openMobileSidebar);
+    document.getElementById('close-sidebar-btn').addEventListener('click', closeMobileSidebar);
+    backdrop.addEventListener('click', closeMobileSidebar);
+
+    document.querySelectorAll('.nav-item').forEach(btn => {
+      btn.addEventListener('click', () => navigateTo(btn.dataset.nav));
+    });
+
+    window.addEventListener('DOMContentLoaded', () => {
+      navigateTo('2.1');
+      setTimeout(() => renderMath(document.body), 350);
+    });
+  </script>
+</body>
+</html>
